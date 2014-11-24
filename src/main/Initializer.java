@@ -1,0 +1,483 @@
+package main;
+
+import gui.Mainwin;
+import io.ExportPanGee;
+import io.FrequencyMatrixOutput;
+import io.ImportPanGee;
+import io.PanGenomeOutput;
+import io.xmfaExport.IXMFAExporter;
+import io.xmfaExport.XMFACore;
+import io.xmfaExport.XMFADispensable;
+
+import java.io.File;
+import java.io.PrintStream;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+
+import methods.refinement.BlastBasedRefinement;
+import methods.refinement.BlastConnection;
+import datastructure.Genome;
+import datastructure.PanGenome;
+import datastructure.SuperGene;
+import supergenome.SuperGenome;
+import supergenome.XmfaBlock;
+import supergenome.XmfaParser;
+
+public class Initializer {
+
+	public static PrintStream out = null;
+	public static String PanGeeInfo = "PanGee v2.1.1  --  built 2014/09/19  --  http://it.inf.uni-tuebingen.de\n\n"; 
+
+
+	public static void main(String[] args) throws Exception {
+
+		if(args.length!= 0){
+
+			Config.readConfigFile(args[0]);
+
+			Initializer init = new Initializer();
+
+			//out = System.out;
+			if(out == null){
+
+				out = System.out;
+
+			}
+
+			out.println(PanGeeInfo);
+
+			init.run();
+
+		} else {
+
+			Mainwin.main(args);
+
+		}
+
+	}
+
+	public static void runFromGUI(Map<String,String> config) throws Exception{
+
+
+		Config.setConfig(config);
+		Initializer init = new Initializer();
+		init.setOutputStream(GUIHandler.out);
+		init.run();
+
+
+	}
+
+	// testconfig location /afs/wsi/ps/share/users/hennig/public/PanGee_config_files/3_staphy_config_pangee_update_test_file
+
+
+	public void setOutputStream(PrintStream outstream){
+
+		out = outstream;
+
+	}
+
+	public void run() throws Exception{
+
+
+		createDirectory();
+
+		long timeStart = System.currentTimeMillis();
+
+		PanGenome panG = buildPanG(Config.getOutputDirectory());
+
+		PanGenomeOutput pgo;
+
+
+		if(annotationNeeded(panG)) {
+
+			out.println("Start annotating Genomes");
+
+			panG.annotateGenomes();
+
+			out.println("Transfering the annotation is finished!");
+
+		} else if(Config.overlappingSuperGenesAvailable()){
+
+			panG = loadingSnapshot(Config.getOverlappingSnapShot(), panG);
+
+
+		}else {
+
+			panG.findOverlappingOrthologs();
+			pgo = new PanGenomeOutput(Config.getOutputDirectory(),panG);
+			pgo.writeAll();
+
+			out.println("All output was written to " + Config.getOutputDirectory());
+		}
+
+
+//		XMFADispensable xmfaGenes = new XMFADispensable(panG);
+//		xmfaGenes.exportDispensableGenesMultiFasta(Config.getOutputDirectory());
+//		xmfaGenes.exportDispensableGenesMultiFastaWithoutCore(Config.getOutputDirectory());
+//
+//		XMFACore xmfaCore = new XMFACore(panG);
+//		xmfaCore.exportGeneXMFA(Config.getOutputDirectory());
+//		xmfaCore.exportGenomeXMFA(Config.getOutputDirectory());
+//		
+//		panG.writeFrequencyMatrices();
+		
+		//		savingSnapshot(Config.getOutputDirectory(), panG);
+
+		if (Config.performingRefinement()){
+
+			 refine(Config.getOutputDirectory(),  panG);
+
+		}
+
+		long timeStop = System.currentTimeMillis();
+
+		int sec = (int) (timeStop - timeStart)/1000;
+
+		int hrs = sec/3600;
+
+		int min = (sec%3600)/60;
+
+		sec = (sec%3600)%60;
+
+		out.println("Time needed: " + hrs + "h" + min + "m" + sec + "s");
+
+		out.println("Thank you for using PanGee!");
+
+
+
+
+	}
+
+	private static void refine(String outputDirectory, PanGenome panG) throws Exception{
+		
+		int temp_number_of_groups = 0;
+		
+		//out.println("Creating FASTA Files for BLAST");
+		out.println("Performing refinement of SuperGenes");
+		
+		
+		int init_size = panG.getSuperGenes().size();
+		int iteration = 1;
+		out.println("Initial number of SuperGene groups: " + init_size);
+	
+		while(temp_number_of_groups != panG.getSuperGenes().size()){
+			
+			out.println("Performing refinement iteration: " + iteration);
+			temp_number_of_groups = panG.getSuperGenes().size();
+			panG.superGenesBlastBasedRefinement();
+			
+			if(init_size == panG.getSuperGenes().size()){
+				break;
+			}
+			out.println("Current number of SuperGene groups: " +  panG.getSuperGenes().size());
+			iteration++;
+			
+		}
+		
+		out.println("Refinement of SuperGenes finished!");
+		PanGenome.savingSnapshot(Config.getOutputDirectory(), "superGenes_refined", panG);
+		PanGenomeOutput pgo = new PanGenomeOutput(outputDirectory+"Refinement/",panG);
+		pgo.writeAll();
+		
+	}
+
+	private static void writeCoreGenomeXMFA(String outputDirectory, PanGenome panG) throws Exception{
+
+		IXMFAExporter export = new XMFACore(panG);
+
+		export.exportGenomeXMFA(outputDirectory);
+
+	}
+	
+
+	private static void savingSnapshot(String outputDirectory, PanGenome panG) throws Exception{
+
+		ExportPanGee export = new ExportPanGee(Config.getOutputDirectory(), panG);
+
+		export.export();
+
+		out.println("Saving Snapshot to : " + outputDirectory);
+	}
+
+
+	private static PanGenome loadingSnapshot(String outputDirectory, PanGenome panG) throws Exception{
+
+		LinkedList<SuperGene> ls = new LinkedList<SuperGene>();
+		panG.setSuperGenes(ls);
+
+		out.println("Reading Snapshot from: " + Config.getOverlappingSnapShot());
+
+		ImportPanGee importer = new ImportPanGee(Config.getOverlappingSnapShot(), panG);
+
+		importer.importPanGee();	
+
+		panG = importer.getPanGee();
+
+		Collections.sort(panG.getSuperGenes());
+		
+		return panG;
+
+	}
+
+
+	private boolean annotationNeeded(PanGenome panG) {
+
+		for(Genome g : panG.getGenomes().values()){
+
+			if(g.getGenes().isEmpty()){
+
+				return true;
+
+			}
+
+		}
+
+		return false;
+	}
+
+
+	public SuperGenome buildSuperG() throws Exception{
+
+		//get IDs
+		String[] ids = new String[Config.getGenomeSequenceFiles().size()];
+
+		for(int id = 1 ; id <= ids.length; id++){
+
+			ids[id-1] =String.valueOf(id);
+
+		}
+
+
+		//read alignment
+		SuperGenome superG;
+		out.println("Reading alignment...");
+		List<XmfaBlock> alignmentBlocks = XmfaParser.parseXmfa(Config.getString("alignment"));
+
+
+		//SuperGenome
+		out.println("Building SuperGenome...");
+		superG = new SuperGenome(alignmentBlocks, ids);
+
+
+		return superG;
+	}
+
+	public PanGenome buildPanG(String outputDirectory) throws Exception{
+
+		//get IDs
+		String[] ids = new String[Config.getGenomeSequenceFiles().size()];
+
+		PanGenome panG;
+
+		SuperGenome superG = buildSuperG();
+
+		List<Genome> genomes = new LinkedList<Genome>();
+
+		for(int id = 1 ; id <= ids.length; id++){
+
+			genomes.add(buildGenome(String.valueOf(id), Config.getGenomeSequenceFiles().get(id), Config.getAnnotationFiles().get(id)));
+
+		}
+
+		panG = new PanGenome(superG, genomes, outputDirectory);
+
+		return panG;
+	}
+
+
+	public PanGenome buildPanG() throws Exception{
+
+		//get IDs
+		String[] ids = new String[Config.getGenomeSequenceFiles().size()];
+
+		PanGenome panG;
+
+		SuperGenome superG = buildSuperG();
+
+		List<Genome> genomes = new LinkedList<Genome>();
+
+		for(int id = 1 ; id <= ids.length; id++){
+
+			genomes.add(buildGenome(String.valueOf(id), Config.getGenomeSequenceFiles().get(id), Config.getAnnotationFiles().get(id)));
+
+		}
+
+		panG = new PanGenome(superG, genomes);
+
+		return panG;
+	}
+
+
+
+
+
+	public Genome buildGenome(String id, String fasta, String gff) throws Exception{
+
+		if(Config.entryExists("alter_name_genome_" + id)){
+
+			return new Genome(id, fasta, gff, Config.getString("alter_name_genome_" + id));
+
+		}
+
+		if(gff != null){
+			return new Genome(id, fasta, gff);
+		} else {
+			return new Genome(id, fasta);
+		}
+	}
+
+	public static void createDirectory(){//, OutputStream outstream){
+
+		//		out = new PrintStream(outstream);
+
+		String strDirect = Config.getOutputDirectory();
+
+
+
+		// Create orthologs directory
+		File direct = new File(Config.getOutputDirectory());
+		boolean success = direct.mkdirs();
+		if (success) {
+			out.println("Directory: " + strDirect + " created");
+		}
+
+
+
+	}
+
+	//from n to n+1
+	public static SuperGenome combineSuperGenomes(String align1,int genomes,String align2, String ref, String newG) throws Exception{
+
+		//	out = System.out;
+
+		String[] ids1 = new String[genomes];
+
+		for(int i = 1; i <= ids1.length; i++){
+
+			ids1[i-1] = String.valueOf(i);
+
+		}
+
+		//read alignment
+		SuperGenome superG1;
+
+		out.println("Reading 1. alignment...");
+
+		//	out.println("Reading alignment...");
+		out.println(align1);
+		List<XmfaBlock> alignmentBlocks1 = XmfaParser.parseXmfa(align1);
+
+
+
+		//SuperGenome
+		//	out.println("Building SuperGenome...");
+		superG1 = new SuperGenome(alignmentBlocks1, ids1);
+
+
+		String[] ids2 = new String[2];
+		for(int i = 1; i <= ids2.length; i++){
+
+			ids2[i-1] = String.valueOf(i);
+
+		}
+		//read alignment
+		SuperGenome superG2;
+
+		out.println("\nReading 2. alignment...");
+		out.println(align2);
+		//	out.println("Reading alignment...");
+		List<XmfaBlock> alignmentBlocks2 = XmfaParser.parseXmfa(align2);
+
+		//SuperGenome
+		//	out.println("Building SuperGenome...");
+		superG2 = new SuperGenome(alignmentBlocks2, ids2);
+
+		int[] refToSG1 = superG1.getArrayToSuperGenome(ref);
+
+
+		HashMap<String, String> hm = new HashMap<>();
+
+		hm.put(ref,"1");
+		hm.put(newG, "2");
+
+		int[] newGenomeToSG1 = new int[superG2.getArrayToSuperGenome(hm.get(newG)).length];
+		int[] SG1ToNewGenome = new int[superG1.getAlignmentLength()+1];
+		//refToSG1.length == refToSG2.length
+
+
+		List<Integer> tmp = new LinkedList<>();
+
+
+
+		for(int i = 1; i <= superG2.getAlignmentLength(); i++){
+
+
+			if(superG2.getPosInGenome(hm.get(ref), i) == 0){
+
+				tmp.add(superG2.getPosInGenome(hm.get(newG), i));
+
+			} else {
+
+
+				int posInRef = superG2.getPosInGenome(hm.get(ref), i);
+				int posInNewG = superG2.getPosInGenome(hm.get(newG), i);
+
+				int posInSG1 = refToSG1[Math.abs(posInRef)];
+
+
+				newGenomeToSG1[posInNewG] = posInSG1;
+				SG1ToNewGenome[Math.abs(posInSG1)] = posInNewG;
+
+
+
+			}
+		}
+
+		superG1.addGenome(newG, SG1ToNewGenome, newGenomeToSG1);
+
+		//			return superG1;
+
+		Map<String,int[]> fromS = new HashMap<>();
+		Map<String,int[]> toS = new HashMap<>();
+
+		if(!tmp.isEmpty()){
+
+			for(String s : superG1.getAllFromSuperG().keySet()){
+
+				int[] tmp_fromSG = superG1.getAllFromSuperG().get(s);
+
+				int[] tmp_new_fromSG = new int[superG1.getAlignmentLength() + tmp.size()];
+
+				for(int i = 0; i < tmp_new_fromSG.length ; i++){
+
+					if(i< superG1.getAlignmentLength()){
+						tmp_new_fromSG[i] = tmp_fromSG[i];
+					} else {
+
+						if(s.equalsIgnoreCase(newG)){
+							tmp_new_fromSG[i] = tmp.get(i-superG1.getAlignmentLength());
+							superG1.getAlltoSuperG().get(s)[tmp.get(i-superG1.getAlignmentLength())] = i;
+						} else {
+							tmp_new_fromSG[i] = 0;
+						}
+					}
+
+
+				}
+
+				fromS.put(s, tmp_new_fromSG);
+				toS.put(s, superG1.getArrayToSuperGenome(s));
+
+			}
+		}
+
+		superG1.setAll(fromS, toS);
+
+		return superG1;
+
+	}
+
+}
