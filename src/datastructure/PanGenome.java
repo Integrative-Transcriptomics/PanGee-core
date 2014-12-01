@@ -695,7 +695,7 @@ public class PanGenome {
 					geneIDs.add(gene.getGenomeID());
  					
 					
-					System.out.println("############################################\t" + gene.getId() + "\t" + gene.getDescription());
+					//System.out.println("############################################\t" + gene.getId() + "\t" + gene.getDescription());
 					
 					SuperGene s = new SuperGene("super", "super", gene.getId(), gene.getName(), gene.getType(), start , end, gene.getStrand(), gene.getDescription(), genes, geneIDs);
 
