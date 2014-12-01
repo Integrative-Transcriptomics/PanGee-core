@@ -35,10 +35,24 @@ public class OrthologousGeneGroup {
 		}
 		
 		return result;
-		
-		
-		
 	}
+	
+	
+	public LinkedList<Gene> getDiffGenes(OrthologousGeneGroup o1){
+		
+		LinkedList<Gene> result = new LinkedList<Gene>();
+		
+		for(Gene g : o1.orthologs){
+			
+			if(!this.containsGene(g)){
+				result.add(g);
+			}
+			
+		}
+		
+		return result;
+	}
+	
 	
 	public boolean containsGene(Gene gene){
 		

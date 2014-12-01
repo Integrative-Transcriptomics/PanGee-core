@@ -44,9 +44,14 @@ public static PanGenome read(String filename) throws IOException{
 			
 			String[] split_line = line.trim().split("\t");
 			
-			if(split_line.length != header.length){
+			if(split_line.length != header.length-1){
 				
 				System.out.println("Error while parsing the PanGee output!!!");
+				System.out.println(header.length);
+				System.out.println(line);
+				System.out.println(split_line.length);
+				System.out.println(split_line);
+				System.exit(1);
 			}
 			
 			LinkedList<Gene> tmp_genes = new LinkedList<Gene>();
@@ -55,9 +60,9 @@ public static PanGenome read(String filename) throws IOException{
 			
 			for(Integer i : gene_index){
 				
-				Gene tmp_g = new Gene(split_line[i], groupID);
+				Gene tmp_g = new Gene(split_line[i].replace("[", "").replace("]", "") , groupID);
 				tmp_genes.add(tmp_g);
-				GeneIDtoGene.put(split_line[i],tmp_g);
+				GeneIDtoGene.put(split_line[i].replace("[", "").replace("]", ""),tmp_g);
 			}
 			
 			OrthologousGeneGroup tmp_group = new OrthologousGeneGroup(groupID, tmp_genes);
