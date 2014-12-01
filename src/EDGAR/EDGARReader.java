@@ -18,7 +18,7 @@ public class EDGARReader {
 		HashMap<String, OrthologousGeneGroup> GroupIDtoGroup = new HashMap<String, OrthologousGeneGroup>();
 		HashMap<OrthologousGeneGroup, String> GroupToGrouID = new HashMap<OrthologousGeneGroup, String>();
 		LinkedList<OrthologousGeneGroup> orthos = new LinkedList<OrthologousGeneGroup>();
-		
+		HashMap<String, Gene> GeneIDtoGene = new HashMap<String, Gene>(); 
 		
 		BufferedReader br = new BufferedReader(new FileReader(new File(filename)));
 		
@@ -42,6 +42,7 @@ public class EDGARReader {
 				
 				Gene tmp_g = new Gene(split_line[i], groupID);
 				tmp_genes.add(tmp_g);
+				GeneIDtoGene.put(split_line[i],tmp_g);
 			}
 			
 			OrthologousGeneGroup tmp_group = new OrthologousGeneGroup(groupID, tmp_genes);
@@ -53,7 +54,7 @@ public class EDGARReader {
 		
 		br.close();
 		
-		pan.addData(GroupIDtoGroup, GroupToGrouID, orthos);
+		pan.addData(GroupIDtoGroup, GroupToGrouID, orthos, GeneIDtoGene);
 		
 		return pan;
 	}

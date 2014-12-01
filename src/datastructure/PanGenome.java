@@ -9,7 +9,7 @@ public class PanGenome {
 	public HashMap<String, OrthologousGeneGroup> GroupIDtoGroup;
 	public HashMap<OrthologousGeneGroup, String> GroupToGrouID;
 	public LinkedList<OrthologousGeneGroup> orthos;
-
+	public HashMap<String, Gene> GeneIDtoGene ; 
 	
 	public PanGenome(String program){
 		
@@ -17,11 +17,11 @@ public class PanGenome {
 		
 	}
 	
-	public void addData(HashMap<String, OrthologousGeneGroup> GroupIDtoGroup, HashMap<OrthologousGeneGroup, String> GroupToGrouID, LinkedList<OrthologousGeneGroup> orthos){
+	public void addData(HashMap<String, OrthologousGeneGroup> GroupIDtoGroup, HashMap<OrthologousGeneGroup, String> GroupToGrouID, LinkedList<OrthologousGeneGroup> orthos, HashMap<String, Gene> GeneIDtoGene ){
 		
 		this.GroupIDtoGroup = GroupIDtoGroup;
 		this.GroupToGrouID = GroupToGrouID;
 		this.orthos = orthos;
-		
+		this.GeneIDtoGene = GeneIDtoGene;
 	}
 }
