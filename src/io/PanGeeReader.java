@@ -60,9 +60,11 @@ public static PanGenome read(String filename) throws IOException{
 			
 			for(Integer i : gene_index){
 				
+				if(!split_line[i].replace("[", "").replace("]", "").equals("")){
 				Gene tmp_g = new Gene(split_line[i].replace("[", "").replace("]", "") , groupID);
 				tmp_genes.add(tmp_g);
 				GeneIDtoGene.put(split_line[i].replace("[", "").replace("]", ""),tmp_g);
+				}
 			}
 			
 			OrthologousGeneGroup tmp_group = new OrthologousGeneGroup(groupID, tmp_genes);
