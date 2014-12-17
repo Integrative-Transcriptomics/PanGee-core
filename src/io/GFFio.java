@@ -309,6 +309,118 @@ public class GFFio
 		return res;
 	}
 
+
+	
+	public static List<Gene> parseNewGFF(String filename, String genomeID) throws Exception
+	{
+		List<Gene> res = new LinkedList<Gene>();
+
+		 class Tupel {
+
+				int start;
+				int end;
+				
+				public Tupel(int start, int end){
+					
+					this.start = start;
+					this.end = end;
+					
+				}
+				
+				@Override public int hashCode() {
+			        int hash = 17;
+			        hash = hash * 31 + start * 23;
+			        hash = hash * 31 + end * 13;
+			        return hash;
+			    }
+
+			    @Override public boolean equals(Object other) {
+			        if (!(other instanceof Tupel)) {
+			            return false;
+			        }
+			        
+			        Tupel p = (Tupel) other;
+			        return ((this.start == p.start) && (this.end == p.end));
+			    }
+				
+			}
+		
+		
+		HashMap<Tupel, LinkedList<String>> entries = new HashMap<Tupel, LinkedList<String>>();
+		
+		try {
+
+
+			BufferedReader r = new BufferedReader(new FileReader(filename));
+
+			String[] tmp_name = filename.split("/");
+		//	String origin = tmp_name[tmp_name.length];
+			
+			String line;
+
+			int start;
+			int end;
+			
+
+			
+			String[] cells;
+
+			for(line=r.readLine();line!=null;line=r.readLine())
+			{
+				line=line.trim();
+				if(line.length()==0)
+					continue;
+				if(line.charAt(0)=='#')
+					continue;
+
+				cells = line.split("[\\t]");
+
+				// start = 3
+				start = Integer.parseInt(cells[3]);
+
+				// end = 4
+				end = Integer.parseInt(cells[4]);
+				
+				Tupel pos = new Tupel(start, end);
+				
+				if(!entries.containsKey(pos)){
+					
+					LinkedList<String> entries_lines = new LinkedList<String>();
+					entries_lines.add(line);
+					entries.put(pos, entries_lines);
+					
+				} else {
+					
+					LinkedList<String> entries_lines = entries.get(pos);
+					entries_lines.add(line);
+				}
+
+			}
+			
+		for(Tupel tup : entries.keySet()){
+			
+			int tmp_start = tup.start;
+			int tmp_end = tup.end;
+			
+			
+			
+//			res.add(new Gene(source,source,id,name,type,start,end,strand,genomeID,desc,idAsParent));
+
+			
+		}
+			
+			
+		}catch(Throwable e)
+		{
+			throw new Exception("A problem occured while parsing the GFF annotation:\n"+filename+"\n"+e.toString(),e);
+		}
+		if(res.size()==0){
+			System.out.println(filename+" does not contain any genes!");
+		}
+		return res;
+	}
+	
+	
 	/**
 	 * Writes the List of genes or orthologs into filename
 	 * @param genes

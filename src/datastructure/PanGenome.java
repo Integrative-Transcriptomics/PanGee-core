@@ -2,6 +2,7 @@ package datastructure;
 
 
 import io.ExportPanGee;
+import io.FASTAWriter;
 import io.FrequencyMatrixOutput;
 
 import java.io.File;
@@ -81,13 +82,40 @@ public class PanGenome {
 		savingSnapshot(Config.getOutputDirectory(), "orphans_refined", this);
 	}
 	
-	public void superGenesBlastBasedRefinement () throws Exception{
-		
+	public void superGenesBlastBasedRefinementProtein() throws Exception{
 		
 		BlastBasedRefinement blastRefinement = new BlastBasedRefinement(this);
-		blastRefinement.performRepresentativeRefinement();
+		blastRefinement.performRepresentativeRefinementProtein();
 		
 		
+	}
+	
+	public void superGenesBlastBasedRefinementDNA() throws Exception{
+		
+		BlastBasedRefinement blastRefinement = new BlastBasedRefinement(this);
+		blastRefinement.performRepresentativeRefinementDNA();
+		
+		
+	}
+	
+
+	public void setRepresentative(){	
+		for(SuperGene sg : this.getSuperGenes()){		
+			for(SuperGenomifiedGene ssg : sg.getGenes()){		
+				String seq = this.getGenomeMap().get(ssg.getGenomeID()).substring(ssg.getGeneStart()-1,ssg.getGeneEnd());
+				if(ssg.getStrand() == '-'){
+					seq = FASTAWriter.invertDNASeq(seq);
+				}
+				//TODO change gff parser!!
+				if(seq.length() % 3 == 0){
+					//gene can be transcribed
+					sg.setRepresentativeProteinSeq(Gene.translateToProteinSeq(seq));
+					break;
+				} else {
+					sg.setRepresentativeDNASeq(seq);
+				}
+			}
+		}
 	}
 	
 	

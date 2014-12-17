@@ -271,6 +271,15 @@ public class Config
 		
 	}
 	
+	public static boolean saveFrequency(){
+		
+		String value = values.get("frequency");
+		if(value==null||value.length()==0)
+			return false;
+		
+		return value.equalsIgnoreCase("true");
+	}
+	
 //	private static void writeConfigFile()
 //	{
 //		try

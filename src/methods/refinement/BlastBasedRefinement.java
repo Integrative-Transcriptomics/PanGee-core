@@ -27,23 +27,12 @@ public class BlastBasedRefinement {
 
 	}
 
-	public void performRepresentativeRefinement() throws Exception{
+	public void performRepresentativeRefinementProtein() throws Exception{
 
 		
-		BlastConnection blastSearch = new BlastConnection(panG, true);
+		BlastConnection blastSearch = new BlastConnection(panG,true,true);
 		this.adjacenceBlastHitMap = blastSearch.getAdjacenceBlastHitMap();
 
-		
-//		for(SuperGenomifiedGene q : adjacenceBlastHitMap.keySet()){
-//
-//			if(!refinedGenes.contains(q)){
-//
-//				refinedGenes.add(q);
-//				refineGroups(q, adjacenceBlastHitMap.get(q));
-//				
-//			}
-//
-//		}
 
 		refineBestBiDirectionalGroups();
 		
@@ -56,10 +45,29 @@ public class BlastBasedRefinement {
 
 	}
 
+	public void performRepresentativeRefinementDNA() throws Exception{
+
+		
+		BlastConnection blastSearch = new BlastConnection(panG,true,false);
+		this.adjacenceBlastHitMap = blastSearch.getAdjacenceBlastHitMap();
+
+
+		refineBestBiDirectionalGroups();
+		
+		for(SuperGene sg : this.removeList){
+
+			this.panG.getSuperGenes().remove(sg);
+
+		}
+
+
+	}
+	
+	
 	public void performRefinement() throws Exception{
 
 		out.println("Creating FASTA Files for BLAST");
-		BlastConnection blastSearch = new BlastConnection(panG, false);
+		BlastConnection blastSearch = new BlastConnection(panG, false,false);
 		this.adjacenceBlastHitMap = blastSearch.getAdjacenceBlastHitMap();
 
 		out.println("Refinement of orphan genes");

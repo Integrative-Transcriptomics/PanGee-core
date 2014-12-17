@@ -27,6 +27,7 @@ public class PanGenomeOutput {
 	private static PrintStream out;
 	private String outputDirectory;
 	private final String filenameMap = "PanGenomeMap.txt";
+	private final String filenameReducedMap = "SmallPanGenomeMap.txt";
 	private final String filenameStatistic = "PanGenomeStatistics.txt";
 	private final String filenamePatternHeatMap = "PatternHeatMap.txt";
 	private final String filenameSmallPatternHeatMap = "SmallPatternHeatMap.txt";
@@ -55,6 +56,7 @@ public class PanGenomeOutput {
 		out.println("Start writting output...");
 
 		this.writePanGenomeMap();
+		this.writeReducedPanGenomeMap();
 		this.writePanGenomeStatistic();
 		this.writeAbsencePresenceMatrix();
 		this.writeSmallPatternHeatmap();
@@ -137,11 +139,69 @@ public class PanGenomeOutput {
 		bw.flush();
 		bw.close();
 
-		out.println("\tPanGenome Map...");
+		out.println("\tSmall PanGenome Map...");
 
 	}
 
+	public void writeReducedPanGenomeMap() throws IOException{
 
+
+		BufferedWriter bw = new BufferedWriter(new FileWriter(outputDirectory + subdirPanGenome + filenameReducedMap));
+
+		String idString = "";
+
+
+		for(int i =1; i<=this.panGenome.getGenomes().size(); i++){
+
+			String genomeId = Config.getString("outputPrefix_"+this.panGenome.getGenomes().get(String.valueOf(i)).getGenomeID()).replace(".fna", "");
+
+			idString	=	idString +	"id:"+ genomeId+"\t";
+
+		}
+
+		//header
+		//	bw.write("start"+"\t"+"stop"+"\t"+"strand"+"\t"+"PanId"+"\t"+"name"+"\t"+"group size"+"\t"+idString+"operon"+"\t"+"consensus description"+ "\t" + "consensus info" + "\n");
+
+
+		StringBuilder sb = new StringBuilder();
+
+		String tab = "\t";
+
+		sb.append("start");
+		sb.append(tab);
+		sb.append("stop");
+		sb.append(tab);
+		sb.append("strand");
+		sb.append(tab);
+		sb.append("PanId");
+		sb.append(tab);
+		sb.append("group size");
+		sb.append(tab);
+		sb.append(idString);
+		//sb.append(tab);  KEINEN TAB HIER VERWENDEN!
+		sb.append("operon");
+		sb.append(tab);
+		sb.append("consensus description");
+		sb.append(tab);
+		sb.append("consensus info");
+		sb.append("\n");
+
+		bw.write(sb.toString());
+
+		for(SuperGene sg : this.panGenome.getSuperGenes()){
+			
+			bw.write(sg.toReducedString(this.panGenome));//this.panGenome.getGenomes().size(),this.panGenome.getSuperG(), this.panG));
+			
+		}
+		
+//		bw.write(this.panGenome.writeSuperGenes());
+
+		bw.flush();
+		bw.close();
+
+		out.println("\tPanGenome Map...");
+
+	}
 
 	/**
 	 * Writes basic statistics like:

@@ -114,16 +114,18 @@ public class Initializer {
 		}
 
 
-//		XMFADispensable xmfaGenes = new XMFADispensable(panG);
-//		xmfaGenes.exportDispensableGenesMultiFasta(Config.getOutputDirectory());
-//		xmfaGenes.exportDispensableGenesMultiFastaWithoutCore(Config.getOutputDirectory());
-//
-//		XMFACore xmfaCore = new XMFACore(panG);
-//		xmfaCore.exportGeneXMFA(Config.getOutputDirectory());
-//		xmfaCore.exportGenomeXMFA(Config.getOutputDirectory());
-//		
-//		panG.writeFrequencyMatrices();
+		if(Config.saveFrequency()){
 		
+		XMFADispensable xmfaGenes = new XMFADispensable(panG);
+		xmfaGenes.exportDispensableGenesMultiFasta(Config.getOutputDirectory());
+		xmfaGenes.exportDispensableGenesMultiFastaWithoutCore(Config.getOutputDirectory());
+
+		XMFACore xmfaCore = new XMFACore(panG);
+		xmfaCore.exportGeneXMFA(Config.getOutputDirectory());
+		xmfaCore.exportGenomeXMFA(Config.getOutputDirectory());
+		
+		panG.writeFrequencyMatrices();
+		}
 		//		savingSnapshot(Config.getOutputDirectory(), panG);
 
 		if (Config.performingRefinement()){
@@ -154,6 +156,8 @@ public class Initializer {
 	private static void refine(String outputDirectory, PanGenome panG) throws Exception{
 		
 		int temp_number_of_groups = 0;
+	
+		panG.setRepresentative();
 		
 		//out.println("Creating FASTA Files for BLAST");
 		out.println("Performing refinement of SuperGenes");
@@ -167,7 +171,7 @@ public class Initializer {
 			
 			out.println("Performing refinement iteration: " + iteration);
 			temp_number_of_groups = panG.getSuperGenes().size();
-			panG.superGenesBlastBasedRefinement();
+			panG.superGenesBlastBasedRefinementProtein();
 			
 			if(init_size == panG.getSuperGenes().size()){
 				break;
@@ -175,6 +179,21 @@ public class Initializer {
 			out.println("Current number of SuperGene groups: " +  panG.getSuperGenes().size());
 			iteration++;
 			
+		}
+		
+		temp_number_of_groups = 0;
+		
+		while(temp_number_of_groups != panG.getSuperGenes().size()){
+			
+			out.println("Performing refinement iteration: " + iteration);
+			temp_number_of_groups = panG.getSuperGenes().size();
+			panG.superGenesBlastBasedRefinementDNA();
+			
+			if(init_size == panG.getSuperGenes().size()){
+				break;
+			}
+			out.println("Current number of SuperGene groups: " +  panG.getSuperGenes().size());
+			iteration++;
 		}
 		
 		out.println("Refinement of SuperGenes finished!");

@@ -18,11 +18,16 @@ public class BlastHit implements Comparable<BlastHit>{
 	//private SuperGenomifiedGene subject;
 	
 	
-	public BlastHit(SuperGenomifiedGene hit, String[] blast_line){
+	public BlastHit(SuperGenomifiedGene hit, String[] blast_line, boolean protein){
 		
 		this.hit = hit;
 		this.identity = Double.valueOf(blast_line[2]);
 		this.alignment_length = Integer.valueOf(blast_line[3]);
+		
+		if(protein){
+			this.alignment_length = alignment_length *3;
+		}
+		
 		this.mismatch = Integer.valueOf(blast_line[4]);
 		this.gap_opens = Integer.valueOf(blast_line[5]);
 		this.evalue =  Double.valueOf(blast_line[10]);

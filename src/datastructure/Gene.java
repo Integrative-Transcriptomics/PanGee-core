@@ -1,6 +1,8 @@
 package datastructure;
 import java.util.Set;
 
+import datastructure.protein.CodonsAminoacids;
+
 
 
 
@@ -23,15 +25,15 @@ public class Gene implements Comparable<Gene>
 	String note;
 	String consensusDescription;
 	String consensusName;
-	
+
 	boolean mappabilityIssue = false;
-	
+
 	String tigr;
 
 	Gene nextGene;
 	Gene previousGene;
 
-//	List<TSS> utrTsss;
+	//	List<TSS> utrTsss;
 
 	public String corrected;
 	/**
@@ -60,7 +62,7 @@ public class Gene implements Comparable<Gene>
 		this.genomeID = genomeID;
 		this.description=description;
 
-//		utrTsss =new LinkedList<TSS>();
+		//		utrTsss =new LinkedList<TSS>();
 	}
 	/**
 	 *  Constructor with superID
@@ -89,7 +91,7 @@ public class Gene implements Comparable<Gene>
 		this.genomeID = genomeID;
 		this.description=description;
 
-//		utrTsss =new LinkedList<TSS>();
+		//		utrTsss =new LinkedList<TSS>();
 	}
 
 	/**
@@ -120,7 +122,7 @@ public class Gene implements Comparable<Gene>
 		this.genomeID = genomeID;
 		this.nextGene = nextGene;
 		this.previousGene = previousGene;
-//		utrTsss =new LinkedList<TSS>();
+		//		utrTsss =new LinkedList<TSS>();
 	}
 
 
@@ -151,7 +153,7 @@ public class Gene implements Comparable<Gene>
 		this.genomeID = genomeID;
 		this.panId = "";
 		this.idAsParent = idAsParent;
-		
+
 	}
 
 	/**
@@ -167,23 +169,23 @@ public class Gene implements Comparable<Gene>
 	 * @param consensusDescription
 	 * @param note
 	 */
-//	public Gene(String source, String origin, String id, String name, String type, int start, int end, char strand, String description , String note) 
-//	{
-//		super();
-//		this.source = source;
-//		this.origin = origin;
-//		this.id = id;
-//		this.name= name;
-//		this.panId = "";
-//		this.type = type;
-//		this.start = start;
-//		this.end = end;
-//		this.strand = strand;
-//		this.description=description;
-//		this.note = note;
-////		utrTsss =new LinkedList<TSS>();
-//	}
-	
+	//	public Gene(String source, String origin, String id, String name, String type, int start, int end, char strand, String description , String note) 
+	//	{
+	//		super();
+	//		this.source = source;
+	//		this.origin = origin;
+	//		this.id = id;
+	//		this.name= name;
+	//		this.panId = "";
+	//		this.type = type;
+	//		this.start = start;
+	//		this.end = end;
+	//		this.strand = strand;
+	//		this.description=description;
+	//		this.note = note;
+	////		utrTsss =new LinkedList<TSS>();
+	//	}
+
 	/**
 	 * Constructor with consensusDescription, note, nextGene and previousGene
 	 * @param source
@@ -215,7 +217,7 @@ public class Gene implements Comparable<Gene>
 		this.note = note;
 		this.nextGene = nextGene;
 		this.previousGene = previousGene;
-//		utrTsss =new LinkedList<TSS>();
+		//		utrTsss =new LinkedList<TSS>();
 	}
 
 	/**
@@ -246,16 +248,16 @@ public class Gene implements Comparable<Gene>
 		this.description=description;
 		this.nextGene = nextGene;
 		this.previousGene = previousGene;
-//		utrTsss =new LinkedList<TSS>();
+		//		utrTsss =new LinkedList<TSS>();
 	}
 
 
-	
+
 	public String getGenomeID() {
-		
+
 		return this.genomeID;
 	}
-	
+
 
 	public String getBlockId() {
 		return blockId;
@@ -282,7 +284,7 @@ public class Gene implements Comparable<Gene>
 	public String getId() {
 		return id;
 	}
-	
+
 	public String getConsensusDescription(){
 		return this.consensusDescription;
 	}
@@ -327,7 +329,7 @@ public class Gene implements Comparable<Gene>
 	public void setConsensusName(String name){
 		this.consensusName = name;
 	}
-	
+
 
 
 	public String getDescription()
@@ -345,40 +347,40 @@ public class Gene implements Comparable<Gene>
 	public String getPanId(){
 		return this.panId;
 	}
-	
+
 	public void setPanId(String id){
 		this.panId = id;
 	}
 
 
 	public void markMappabilityIssue(){
-		
+
 		this.mappabilityIssue = true;
-		
+
 	}
-	
-//	public void addUTRtss(TSS tss)
-//	{
-//		utrTsss.add(tss);
-//	}
-//
-//	public void classifyUTRtsss()
-//	{
-//		if(this.utrTsss.size()==0)
-//			return;
-//
-//		TSS best = this.utrTsss.get(0);
-//
-//		for(TSS tss : utrTsss)
-//			if(tss.getHeight()>best.getHeight())
-//				best=tss;
-//
-//		//		for(TSS tss : utrTsss)
-//		//			if(tss.distanceTo(this)<best.distanceTo(this))
-//		//				best=tss;
-//
-//		best.setPrimary(this);
-//	}
+
+	//	public void addUTRtss(TSS tss)
+	//	{
+	//		utrTsss.add(tss);
+	//	}
+	//
+	//	public void classifyUTRtsss()
+	//	{
+	//		if(this.utrTsss.size()==0)
+	//			return;
+	//
+	//		TSS best = this.utrTsss.get(0);
+	//
+	//		for(TSS tss : utrTsss)
+	//			if(tss.getHeight()>best.getHeight())
+	//				best=tss;
+	//
+	//		//		for(TSS tss : utrTsss)
+	//		//			if(tss.distanceTo(this)<best.distanceTo(this))
+	//		//				best=tss;
+	//
+	//		best.setPrimary(this);
+	//	}
 
 	public String getType() {
 		return type;
@@ -423,34 +425,34 @@ public class Gene implements Comparable<Gene>
 	public void setNote(String note) {
 		this.note = note;
 	}
-	
+
 	public void setID(String id){
 		this.id = id;
 	}
-	
+
 	public void setStrand(char strand){
 		this.strand = strand;
 	}
-	
+
 	public void setType(String type){
 		this.type = type;
 	}
-	
+
 	public void setOrigin(String origin){
 		this.origin =origin;
 	}
-	
+
 	public boolean getMappabilityIssue(){
 		return this.mappabilityIssue;
 	}
-	
+
 	public void setTigr(String tigr){
 		this.tigr =tigr;
 	}
-	
+
 	public String getTigr(){
 		if(this.tigr != null){
-		return this.tigr;
+			return this.tigr;
 		} else {
 			return "";
 		}
@@ -497,21 +499,21 @@ public class Gene implements Comparable<Gene>
 	/**
 	 * The equals method has been changed and only compares the id!	
 	 */
-//	public boolean equals(Object obj) {
-//		if (obj == this) {
-//			return true;
-//		}
-//		SuperGenomifiedGene sg = new SuperGenomifiedGene(source, origin, id, name, type, start, end, strand, description,  start, end, strand );
-//		if (obj == null || (obj.getClass() != this.getClass()&& obj.getClass() != sg.getClass())) {
-//			return false;
-//		}
-//		if(obj.getClass() == sg.getClass()){
-//			SuperGenomifiedGene compare = (SuperGenomifiedGene) obj;
-//			return this.id.equals(compare.id);
-//		}
-//		Gene compare = (Gene) obj;
-//		return this.id.equals(compare.id);
-//	}
+	//	public boolean equals(Object obj) {
+	//		if (obj == this) {
+	//			return true;
+	//		}
+	//		SuperGenomifiedGene sg = new SuperGenomifiedGene(source, origin, id, name, type, start, end, strand, description,  start, end, strand );
+	//		if (obj == null || (obj.getClass() != this.getClass()&& obj.getClass() != sg.getClass())) {
+	//			return false;
+	//		}
+	//		if(obj.getClass() == sg.getClass()){
+	//			SuperGenomifiedGene compare = (SuperGenomifiedGene) obj;
+	//			return this.id.equals(compare.id);
+	//		}
+	//		Gene compare = (Gene) obj;
+	//		return this.id.equals(compare.id);
+	//	}
 	public boolean equals(Object obj) {
 		if (obj == this) {
 			return true;
@@ -541,17 +543,17 @@ public class Gene implements Comparable<Gene>
 
 
 	public String toString(){
-		
+
 		String s = "";
-		
+
 		s = id + "\tstrand\t"+ origin + "\tpanId\t" + panId + "\tstart\t" + start + "\tend\t" + end + "\tstrand\t" + strand + "\n";
-		
+
 		return s;
 	}
-	
-	
+
+
 	public String toStringForSnapshot() {
-	
+
 		String s = "";
 
 		s += "origin:" + origin + "|";
@@ -563,10 +565,34 @@ public class Gene implements Comparable<Gene>
 		s += "strand:" + strand + "|";
 		s += "genomeID:" + genomeID + "|";
 		s += "description:" + description + "|";
-		
-		
+
+
 		return s;
 
+	}
+
+
+	public static String translateToProteinSeq(String seq){
+		String proteinSequence = "";
+		CodonsAminoacids mapping = new CodonsAminoacids();
+		
+		
+		if(seq.length() % 3 !=0){
+
+			System.out.println("The Sequence can not be translated (sequencelength modulo 3 != 0)");
+			return seq;
+
+		}
+
+
+		for(int i =0; i< seq.length();i=i+3){
+
+			CodonsAminoacids.Codon codon = mapping.new Codon(seq.charAt(i), seq.charAt(i+1),seq.charAt(i+2));			
+			proteinSequence = proteinSequence+ mapping.translate(codon).oneLetter;
+			
+		}
+
+		return proteinSequence;
 	}
 
 

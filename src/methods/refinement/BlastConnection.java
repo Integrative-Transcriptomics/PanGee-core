@@ -17,6 +17,7 @@ import java.util.List;
 
 import main.Config;
 import main.Initializer;
+import datastructure.Gene;
 import datastructure.PanGenome;
 import datastructure.SuperGene;
 import datastructure.SuperGenomifiedGene;
@@ -39,17 +40,18 @@ public class BlastConnection {
 	private String blast_path = Config.getString("blast");//"/home/hennig/Programme/ncbi-blast-2.2.29+/bin/";
 
 
-	public BlastConnection(PanGenome panG, boolean representative) throws Exception {
+	public BlastConnection(PanGenome panG, boolean representative, boolean protein) throws Exception {
 		out = Initializer.out;
 		this.panG = panG;
 		createDir();
 		if(representative){
-			runRepresentative();
+			runRepresentative(protein);
 		} else {
 			run();
 		}
 	}
 
+	
 	
 	public HashMap<SuperGenomifiedGene, LinkedList<BlastHit>> getAdjacenceBlastHitMap() {
 		return adjacenceBlastHitMap;
@@ -88,13 +90,13 @@ public class BlastConnection {
 
 	}
 	
-	public void runRepresentative() throws Exception{
-		this.createRepresentativeBLASTDBFile();
-		this.createRepresentativeGroupQueryFile();
+	public void runRepresentative(boolean protein) throws Exception{
+		this.createRepresentativeBLASTDBFile(protein);
+		this.createRepresentativeGroupQueryFile(protein);
 
-		if(this.makeRepresentativeBLASTDB() && this.blastRepresentativeGenes()){
+		if(this.makeRepresentativeBLASTDB(protein) && this.blastRepresentativeGenes(protein)){
 //			out.println("BLAST Search on dispensable Genome done!");
-			createAdjacenceBlastHitMap();
+			createAdjacenceBlastHitMap(protein);
 		} else {
 			out.println("Refinement Failed!");
 		}
@@ -107,7 +109,7 @@ public class BlastConnection {
 
 		if(this.makeBLASTDB() && this.blastGenes()){
 //			out.println("BLAST Search on dispensable Genome done!");
-			createAdjacenceBlastHitMap();
+			createAdjacenceBlastHitMap(false);
 		} else {
 			out.println("Refinement Failed!");
 		}
@@ -151,26 +153,46 @@ public class BlastConnection {
 	 * Method that create the file which will be used to create the BLAST database
 	 * @throws Exception
 	 */
-	private void createRepresentativeBLASTDBFile() throws Exception{
+	private void createRepresentativeBLASTDBFile(boolean protein) throws Exception{
+		
+		if(dispensableGenome == null){
+			getDispensableGenome();
+		}
 		
 		String curr_dir = Config.getOutputDirectory() + refinementDir;
 
 		BufferedWriter bw = new BufferedWriter(new FileWriter(curr_dir + representativeDBFileName));
 
-		for(SuperGene sg : panG.getSuperGenes()){
+		for(SuperGene sg : dispensableGenome){// panG.getSuperGenes()){
 
-		
 			SuperGenomifiedGene ssg = sg.getGenes().get(0);
-
+			
 				String header = ssg.getId() + ":" + ssg.getGenomeID() + ":" + ssg.getPanId();
-				String seq = panG.getGenomeMap().get(ssg.getGenomeID()).substring(ssg.getGeneStart()-1,ssg.getGeneEnd());
+			//	String seq = panG.getGenomeMap().get(ssg.getGenomeID()).substring(ssg.getGeneStart()-1,ssg.getGeneEnd());
+//
+//				
+//				
+//				if(ssg.getStrand() == '-'){
+//
+//					seq = FASTAWriter.invertDNASeq(seq);
+//
+//				} 
 
-				if(ssg.getStrand() == '-'){
+				String seq = "";
 
-					seq = FASTAWriter.invertDNASeq(seq);
-
+				if (protein){
+				
+					 seq = sg.getRepresentativeProteinSeq();
+					
+				} else {
+					
+					 seq = sg.getRepresentativeDNASeq();
+					
 				}
-
+				
+				if(seq.equals("")){
+					continue;
+				}
 				FASTAWriter.write(bw, header, seq); 
 
 			
@@ -182,7 +204,7 @@ public class BlastConnection {
 	}
 	
 	
-	private void createRepresentativeGroupQueryFile() throws Exception{
+	private void createRepresentativeGroupQueryFile(boolean protein) throws Exception{
 		
 		if(dispensableGenome == null){
 			getDispensableGenome();
@@ -193,18 +215,34 @@ public class BlastConnection {
 		BufferedWriter bw = new BufferedWriter(new FileWriter(curr_dir + representativeQueryFile));
 
 		for(SuperGene sg : dispensableGenome){
-			
+			//TODO change to protein seq
 			SuperGenomifiedGene ssg = sg.getGenes().get(0);
 			
 			String header =ssg.getId() + ":" + ssg.getGenomeID() + ":" + ssg.getPanId();
-			String seq = panG.getGenomeMap().get(ssg.getGenomeID()).substring(ssg.getGeneStart()-1,ssg.getGeneEnd());
+		//	String seq = panG.getGenomeMap().get(ssg.getGenomeID()).substring(ssg.getGeneStart()-1,ssg.getGeneEnd());
+//
+//			if(ssg.getStrand() == '-'){
+//
+//				seq = FASTAWriter.invertDNASeq(seq);
+//
+//			}
 
-			if(ssg.getStrand() == '-'){
+			String seq = "";
 
-				seq = FASTAWriter.invertDNASeq(seq);
-
+			if (protein){
+			
+				 seq = sg.getRepresentativeProteinSeq();
+				
+			} else {
+				
+				 seq = sg.getRepresentativeDNASeq();
+				
 			}
-
+			
+			if(seq.equals("")){
+				continue;
+			}
+			
 			FASTAWriter.write(bw, header, seq); 
 			
 			
@@ -269,15 +307,24 @@ public class BlastConnection {
 	}
 
 
-	private boolean makeRepresentativeBLASTDB() throws Exception{
+	private boolean makeRepresentativeBLASTDB(boolean protein) throws Exception{
+		
+		//TODO change to protein seq
 		
 		String program = "./makeblastdb";
 		String dbtype = "nucl";
 		String parse = "-parse_seqids";
 		
 		String curr_dir = Config.getOutputDirectory() + refinementDir;
+		ProcessBuilder builder;
 		
-		ProcessBuilder builder = new ProcessBuilder(program, "-in", curr_dir + representativeDBFileName, "-out", curr_dir + dbName, "-dbtype", dbtype, parse);
+		if(protein){
+			builder = new ProcessBuilder(program, "-in", curr_dir + representativeDBFileName, "-out", curr_dir + dbName, "-dbtype", "prot", parse);
+		} else {
+			builder = new ProcessBuilder(program, "-in", curr_dir + representativeDBFileName, "-out", curr_dir + dbName, "-dbtype", dbtype, parse);	
+		}
+		
+		
 		//makeblastdb -in dbFileName -out dispensableBLASTDB -dbtype 'nucl' -parse_seqids
 		
 		//TODO Add Config entry
@@ -357,13 +404,22 @@ public class BlastConnection {
 
 	}
 	
-	private boolean blastRepresentativeGenes() throws Exception{
+	private boolean blastRepresentativeGenes(boolean protein) throws Exception{
 		
+		//TODO change to blastp
 		String program = "./blastn";
 
 		String curr_dir = Config.getOutputDirectory() + refinementDir;
 		
-		ProcessBuilder builder = new ProcessBuilder(program, "-query", curr_dir + representativeQueryFile, "-out", curr_dir + outputFile, "-db", curr_dir + dbName, "-outfmt", "6");
+		ProcessBuilder builder;
+		
+		if(protein){
+			builder = new ProcessBuilder("./blastp", "-query", curr_dir + representativeQueryFile, "-out", curr_dir + outputFile, "-db", curr_dir + dbName, "-outfmt", "6");
+		} else {
+			builder = new ProcessBuilder(program, "-query", curr_dir + representativeQueryFile, "-out", curr_dir + outputFile, "-db", curr_dir + dbName, "-outfmt", "6");
+		}
+		
+		
 		//blastn -query queryFile -out output.blast.txt -db dispensableBLASTDB -outfmt 6
 		
 		
@@ -445,7 +501,7 @@ public class BlastConnection {
 	
 	
 
-	private void createAdjacenceBlastHitMap() throws Exception{
+	private void createAdjacenceBlastHitMap(boolean protein) throws Exception{
 
 		this.adjacenceBlastHitMap =  new HashMap<SuperGenomifiedGene, LinkedList<BlastHit>>();
 		
@@ -463,12 +519,12 @@ public class BlastConnection {
 			
 			if(this.adjacenceBlastHitMap.containsKey(query)){
 				
-				this.adjacenceBlastHitMap.get(query).add(new BlastHit(hit, tmp_line));
+				this.adjacenceBlastHitMap.get(query).add(new BlastHit(hit, tmp_line, protein));
 				
 			} else {
 				
 				LinkedList<BlastHit> hit_list = new LinkedList<BlastHit>();
-				hit_list.add(new BlastHit(hit, tmp_line));
+				hit_list.add(new BlastHit(hit, tmp_line, protein));
 				
 				this.adjacenceBlastHitMap.put(query, hit_list);
 				

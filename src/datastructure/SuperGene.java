@@ -18,8 +18,11 @@ public class SuperGene extends Gene{
 	private List<SuperGenomifiedGene> genes;
 	private List<String> genomeIds;
 	
-	private List<SuperGenomifiedGene> refined_genes;
-	private List<String> refined_genomeIds;
+	private String representativeProteinSeq = "";
+	private String representativeDNASeq = "";
+	
+//	private List<SuperGenomifiedGene> refined_genes;
+//	private List<String> refined_genomeIds;
 	
 	public SuperGene(String source, String origin, String id, String name, String type, int start, int end, char strand, String description, List<SuperGenomifiedGene> genes) {
 		super(source, origin, id, name, type, start, end, strand, "super", description);
@@ -64,18 +67,37 @@ public class SuperGene extends Gene{
 
 	}
 
-	public void addRefinedGene(SuperGenomifiedGene sg){
-		
-		if(this.refined_genes == null){
-			
-			this.refined_genes = new LinkedList<SuperGenomifiedGene>();
-			this.refined_genomeIds = new LinkedList<String>();
-		}
-
-		this.refined_genes.add(sg);
-		this.refined_genomeIds.add(sg.getGenomeID());
-	}
 	
+
+
+//	public void addRefinedGene(SuperGenomifiedGene sg){
+//		
+//		if(this.refined_genes == null){
+//			
+//			this.refined_genes = new LinkedList<SuperGenomifiedGene>();
+//			this.refined_genomeIds = new LinkedList<String>();
+//		}
+//
+//		this.refined_genes.add(sg);
+//		this.refined_genomeIds.add(sg.getGenomeID());
+//	}
+	
+	public String getRepresentativeProteinSeq() {
+		return representativeProteinSeq;
+	}
+
+	public void setRepresentativeProteinSeq(String representativeProteinSeq) {
+		this.representativeProteinSeq = representativeProteinSeq;
+	}
+
+	public String getRepresentativeDNASeq() {
+		return representativeDNASeq;
+	}
+
+	public void setRepresentativeDNASeq(String representativeDNASeq) {
+		this.representativeDNASeq = representativeDNASeq;
+	}
+
 	public void setAttributes(){
 		boolean first= true;
 		for(SuperGenomifiedGene gene: genes){
@@ -272,10 +294,58 @@ public class SuperGene extends Gene{
 
 
 		return output;
-
-
 	}
 
+	public String toReducedString(PanGenome panG){//int numberOfGenomes, SuperGenome superG){
+
+		int numberOfGenomes = panG.getGenomes().size();
+		
+		String output = "";
+
+		String ids[] = new String[numberOfGenomes];
+		boolean refined[] = new boolean[numberOfGenomes];
+
+		for(SuperGenomifiedGene sgg : this.genes){
+
+			int pos = Integer.valueOf(sgg.getGenomeID())-1;
+
+			ids[pos] = sgg.getId()+"\t";
+			Gene gene = panG.getGenomes().get(sgg.getGenomeID()).getGene(sgg.getId());//superG.genomifySuperGenomifiedGene(sgg.getGenomeID(), sgg);
+			refined[pos] = sgg.getRefined();
+
+		}
+
+		// create a String out of ids[]
+		String idString ="";
+
+
+		for(int i =0; i<ids.length; i++){
+			if(ids[i] == null || ids[i].length()==0){
+				idString=idString+"\t";
+			} else {
+				if(refined[i]){
+				idString = idString + "[" + ids[i] + "]";
+				} else {
+				idString = idString + ids[i] ;
+				}
+			}
+		}
+
+		//TODO StringBuilder
+
+		output = 	this.getStart()+"\t"+
+				this.getEnd()+"\t"+
+				this.getStrand()+"\t"+
+				this.getPanId()+"\t"+
+				//					this.getBlockId()+"\t"+
+				this.genes.size()+"\t"+
+				idString+"-"+"\t"+
+				this.getConsensusDescription()+"\n";
+		
+		return output;
+	}
+	
+	
 	public int size(){
 
 		return this.genes.size();

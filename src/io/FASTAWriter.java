@@ -82,4 +82,5 @@ public class FASTAWriter
 		return result;
 	}
 	
+	
 }
