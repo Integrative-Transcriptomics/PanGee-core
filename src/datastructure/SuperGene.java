@@ -247,6 +247,7 @@ public class SuperGene extends Gene{
 		String length[] = new String[numberOfGenomes];
 		String strand[] = new String[numberOfGenomes];
 		String symbol[] = new String[numberOfGenomes];
+		String description[] = new String[numberOfGenomes];
 		boolean refined[] = new boolean[numberOfGenomes];
 
 		for(SuperGenomifiedGene sgg : this.genes){
@@ -259,7 +260,8 @@ public class SuperGene extends Gene{
 			end[pos] = gene.getEnd()+"\t";			
 			length[pos] = gene.getLength()+"\t";
 			strand[pos] = gene.getStrand()+"\t";
-			symbol[pos] = gene.getName();
+			symbol[pos] = gene.getName() + "\t";
+			description[pos] = gene.getDescription();
 			refined[pos] = sgg.getRefined();
 
 		}
@@ -270,12 +272,12 @@ public class SuperGene extends Gene{
 
 		for(int i =0; i<ids.length; i++){
 			if(ids[i] == null || ids[i].length()==0){
-				idString=idString+"\t"+"\t"+"\t"+"\t"+"\t"+"\t";
+				idString=idString+"\t"+"\t"+"\t"+"\t"+"\t"+"\t"+"\t";
 			} else {
 				if(refined[i]){
-				idString = idString + "[" + ids[i]+ start[i]+ end[i]+ length[i]+ strand[i]+ symbol[i] + "]" + "\t";
+				idString = idString + "[" + ids[i]+ start[i]+ end[i]+ length[i]+ strand[i]+ symbol[i] + description[i] + "]" + "\t";
 				} else {
-				idString = idString + ids[i]+ start[i]+ end[i]+ length[i]+ strand[i]+symbol[i] + "\t";
+				idString = idString + ids[i]+ start[i]+ end[i]+ length[i]+ strand[i]+symbol[i] + description[i] + "\t";
 				}
 			}
 		}

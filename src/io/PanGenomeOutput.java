@@ -93,7 +93,8 @@ public class PanGenomeOutput {
 					"end:"+genomeId+"\t"+
 					"length:"+genomeId+"\t"+
 					"strand:"+genomeId+"\t"+
-					"gene symbol:"+genomeId+"\t";
+					"gene symbol:"+genomeId+"\t" +
+					"gene description:"+genomeId+"\t";
 
 		}
 
@@ -139,7 +140,7 @@ public class PanGenomeOutput {
 		bw.flush();
 		bw.close();
 
-		out.println("\tSmall PanGenome Map...");
+		out.println("\tPanGenome Map...");
 
 	}
 
@@ -199,7 +200,7 @@ public class PanGenomeOutput {
 		bw.flush();
 		bw.close();
 
-		out.println("\tPanGenome Map...");
+		out.println("\ttSmall PanGenome Map...");
 
 	}
 
