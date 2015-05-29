@@ -2,6 +2,7 @@ package datastructure;
 
 import io.FASTAParser;
 import io.GFFio;
+import io.GenBankParser;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -28,7 +29,17 @@ public class Genome {
 		
 		this.genomeID = genomeID;
 		this.seq = FASTAParser.parseDNA(seq).values().iterator().next();
-		this.genes = GFFio.parseGFF(gffFile, genomeID);
+		
+		if(gffFile.endsWith(".gff")){
+		
+			this.genes = GFFio.parseGFF(gffFile, genomeID);
+		
+		} else if (gffFile.endsWith(".gb")) {
+			
+			this.genes = GenBankParser.parseGenBankFile(gffFile, genomeID);
+			
+		}
+		
 		this.fileID = seq.split("/")[seq.split("/").length -1].split("\\.")[0];
 		this.alterID = alterID;
 	}

@@ -28,6 +28,7 @@ public class GenBankParser {
 		//After all entries are read, they are converted into "genes"
 		Map<Location,GenBankEntry> location2GenbankEntry = new HashMap<Location, GenBankEntry>();
 
+		String source = "";
 
 		BufferedReader br = new BufferedReader(new FileReader(filename));
 
@@ -35,7 +36,7 @@ public class GenBankParser {
 
 		Location locus = null; 
 		GenBankEntry gbk = null;
-		
+
 		boolean first = true;
 
 		//skip lines till the entries appear
@@ -43,7 +44,7 @@ public class GenBankParser {
 			line = br.readLine();
 		}
 
-		
+
 		for(line=br.readLine();line!=null;line=br.readLine())
 		{
 
@@ -96,89 +97,114 @@ public class GenBankParser {
 
 
 					gbk = new GenBankEntry(curr_locus);
-					
+
 					//check if type is not CDS
 					if(type.equalsIgnoreCase("CDS") || location2GenbankEntry.containsKey(curr_locus)){
 						System.out.println("Second entry to one location isn't a CDS or location already in HashMap!");
 					}
 
 					location2GenbankEntry.put(curr_locus, gbk);
-					
+
 					locus = curr_locus;
+
+
+					if(line.startsWith("gene")){
+						gbk.addType("gene");
+					} else if(line.startsWith("tRNA")){
+						gbk.addType("tRNA");
+					} else if (line.startsWith("misc_binding")){
+						gbk.addType("misc_binding");
+					} else if (line.startsWith("misc_RNA")){
+						gbk.addType("misc_RNA");
+					} else if (line.startsWith("misc_feature")){
+						gbk.addType("misc_feature");
+					}
 
 				}
 
 				//TODO: make sure the feature is not a codon_start or transl_table
-			
-			//skip if there is nothing to add
-			}else if (locus == null || gbk == null){
+			} else if (line.startsWith("/strain")){
+
+				source = line.split("=")[1];
+
+				//skip if there is nothing to add
+			} else if (locus == null || gbk == null){
 				continue;
-			
-				
-			//add pseudo tag to gbk
+
+
+				//add pseudo tag to gbk
 			}else if (line.startsWith("/pseudo")){
 				gbk.setPseudo();
-			
-			//add other features
+
+				//add other features
 			} else if (line.startsWith("/") && !(line.startsWith("/codon") || line.startsWith("/transl_table") ||line.startsWith("/pseudo") )){
-			
+
 				//read next line, if the feature is not complete and has a line break
 				if(!line.endsWith("\"")){
-				
+
 					String whole_line = line;
-					
+
 					while(!(line = br.readLine()).trim().endsWith("\"")){
-					whole_line = whole_line + " " + line.trim();
+						whole_line = whole_line + " " + line.trim();
 
 					}
 					whole_line = whole_line + " " + line.trim();
 					//System.out.println(whole_line);
-					
+
 					line = whole_line;
 				}
-				
+
 				//TODO: add feature to gbk
 				line =line.replaceAll("\"", "");
 				String[] feature = line.split("=");
-				
+
 				if(feature.length > 2){
 					System.out.println("A Feature entry contains a \"=\" in its description");
 					System.out.println("Please correct this by hand");
 					System.exit(1);
 				}
-				
-				
+
+
 				if(line.startsWith("/locus_tag")){
-					
+
 					gbk.addLocusTag(feature[1]);
-					
-				} else if(line.startsWith("/product")){
-					
+
+				} else if(line.startsWith("/product") || line.startsWith("/note")){
+
 					gbk.addDescription(feature[1]);
-					
+
 				} else if (line.startsWith("/protein_id")){
+
 					gbk.addProteinId(feature[1]);
+
 				} else if (line.startsWith("/gene")){
+
 					gbk.addGeneName(feature[1]);
+
 				}
-				
-				
-				
+
+
+
 			} else {
-				
-				
+
+
 			}
 
 		}
-		
-		
+
+
 		for(Location l : location2GenbankEntry.keySet()){
 			GenBankEntry gb = location2GenbankEntry.get(l);
-			System.out.println(gb.toString());
+			//System.out.println(gb.toString());
+
+			Gene g = gb.toGene(source, genomeID);
+
+			res.add(g);
+
 		}
-		
-		System.out.println(location2GenbankEntry.size());
-		
+
+//		System.out.println(location2GenbankEntry.size());
+
 
 		return res;
 
@@ -242,6 +268,14 @@ public class GenBankParser {
 			return this.forward;
 		}
 
+		public char getStrand(){
+			if(forward){
+				return '+';
+			} else {
+				return '-';
+			}
+		}
+
 		@Override public int hashCode() {
 			int hash = 17;
 			hash = hash * 31 + start * 23;
@@ -286,7 +320,7 @@ public class GenBankParser {
 		public void addType(String type){
 			this.type = type;
 		}
-		
+
 		public void addGeneName(String gene_name){
 			this.gene_name = gene_name;
 		}
@@ -326,16 +360,57 @@ public class GenBankParser {
 		public void addBoundMoiety(String bound_moiety){
 			this.bound_moiety = bound_moiety;
 		}
-		
+
 		public String getName(){
 			return this.name;
 		}
 
 		@Override
 		public String toString(){
-			return this.name + "  " + this.gene_name + "  " +  this.type + " " + this.locusTag;
+			return  this.gene_name + "  " +  this.type + " " + this.locusTag + " " + this.locus.getStart() + " " + this.locus.getStop();
 		}
+
+		public Gene toGene(String source, String genomeID){
+
+	
+			Gene g = new Gene(source,source,this.getLocusTag(),this.getGeneName(),this.getType(), this.locus.getStart(),this.locus.getStop(),this.locus.getStrand(),genomeID,this.getDescription());
+			
 		
+			return g;
+		}
+
+		private String getType() {
+			// TODO Auto-generated method stub
+			return null;
+		}
+
+		private String getLocusTag() {
+			
+			if(this.locusTag != null){
+				return this.locusTag;
+			} else {
+				return "";
+			}
+		}
+
+		private String getDescription() {
+			
+			if(this.description != null){
+				return this.description;
+			} else {
+				return "";
+			}
+		}
+
+		private String getGeneName() {
+			
+			if(this.type != null){
+				return this.type;
+			} else {
+				return "";
+			}
+		}
+
 	}
 
 	//for testing purpose
