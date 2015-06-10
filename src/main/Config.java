@@ -14,7 +14,7 @@ import java.util.Map;
  * The values are stored in a hash map and can be retrieved by various static
  * functions.
  * 
- * @author Alexander Herbig, André Hennig
+ * @author Alexander Herbig, Andr�� Hennig
  *
  */
 public class Config
@@ -85,6 +85,11 @@ public class Config
 
 		if(value!=null)
 		{
+			
+			if(value.equalsIgnoreCase("true") || value.equalsIgnoreCase("false")){
+				return Boolean.valueOf(value);
+			}
+			
 			int res = 0;
 			try
 			{
@@ -278,6 +283,16 @@ public class Config
 			return false;
 		
 		return value.equalsIgnoreCase("true");
+	}
+
+	public static int getRefinementWindowSize() {
+		
+		String value = values.get("refinement_window_size");
+		if(value==null||value.length()==0)
+			return Integer.MAX_VALUE;
+		
+		return Integer.parseInt(value);
+		
 	}
 	
 //	private static void writeConfigFile()

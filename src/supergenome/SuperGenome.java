@@ -894,7 +894,7 @@ public class SuperGenome
 		case 'N': complChar = 'N'; break;
 		case 'n': complChar = 'n'; break;
 		case '-': complChar = '-'; break;
-		default: complChar='N'; System.err.println("Cannot create reverse complement!");
+		default: complChar='N'; System.err.println("Cannot create reverse complement! Alignment contains Char: " + base);
 		}
 
 		return complChar;

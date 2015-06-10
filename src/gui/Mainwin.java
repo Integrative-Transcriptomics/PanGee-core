@@ -55,6 +55,7 @@ public class Mainwin {
 	public static String lastFilePath = "/afs/wsi/ps/share/users/hennig/";
 	public static Thread mainProcess=null;
 
+	//Input
 	JFrame frmPanGeeAutomated;
 	JTextField txtProjectName;
 	JTextField txtDataPath;
@@ -86,8 +87,15 @@ public class Mainwin {
 	JButton btnXmfaFile;
 
 	JLabel lblNumberOfCores;
+	
 
-
+	JCheckBox chchbxPerformeRefinement;
+	JTextField txtBlastPath;
+	JButton btnBlastFolder;
+	
+	JLabel lblRefinementWindow;
+	JSpinner refinementWindow;
+	
 	private JButton btnCancel;
 	private JLabel lblPresets;
 	JComboBox comboBoxPresets;
@@ -167,7 +175,7 @@ public class Mainwin {
 		panel.setLayout(gbl_panel);
 
 
-		
+
 		URL resource = Mainwin.class.getResource("gui_logo_pangee.png");
 		ImageIcon img = new ImageIcon(resource);
 		JLabel logo = new JLabel(img);
@@ -201,19 +209,19 @@ public class Mainwin {
 		panel.add(txtProjectName, gbc_txtProjectName);
 		txtProjectName.setColumns(10);
 
-
+		
 
 		//Input field
 
 		JPanel panel_files = new JPanel();
-		panel_files.setBorder(new TitledBorder(null, "Input", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+//		panel_files.setBorder(new TitledBorder(null, "Input", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		GridBagConstraints gbc_panel_files = new GridBagConstraints();
 		gbc_panel_files.insets = new Insets(0, 0, 5, 0);
 		gbc_panel_files.gridwidth = 7;
 		gbc_panel_files.fill = GridBagConstraints.BOTH;
 		gbc_panel_files.gridx = 0;
 		gbc_panel_files.gridy = 3;
-		panel.add(panel_files, gbc_panel_files);
+//		panel.add(panel_files, gbc_panel_files);
 		GridBagLayout gbl_panel_files = new GridBagLayout();
 		gbl_panel_files.columnWidths = new int[]{0, 0, 0, 0, 0,0};
 		gbl_panel_files.rowHeights = new int[]{0, 0,0};
@@ -404,8 +412,8 @@ public class Mainwin {
 		gbc_btnSetMaxCores.gridx = 2;
 		gbc_btnSetMaxCores.gridy = 5;
 		panel_files.add(btnSetMaxCores, gbc_btnSetMaxCores);
-		
-		
+
+
 		JButton btnRefresh = new JButton("Refresh");
 		btnRefresh.setAction(new RefreshAction());
 		//btnSetMaxCores.setToolTipText(ToolTips.numGsRepsBtnTip);
@@ -418,16 +426,18 @@ public class Mainwin {
 
 		///
 
+		//Parameter
+
 
 		JPanel panel_1 = new JPanel();
-		panel_1.setBorder(new TitledBorder(null, "Parameters", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+//		panel_1.setBorder(new TitledBorder(null, "Parameters", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		GridBagConstraints gbc_panel_1 = new GridBagConstraints();
 		gbc_panel_1.insets = new Insets(0, 0, 5, 0);
 		gbc_panel_1.gridwidth = 7;
 		gbc_panel_1.fill = GridBagConstraints.BOTH;
 		gbc_panel_1.gridx = 0;
 		gbc_panel_1.gridy = 6;
-		panel.add(panel_1, gbc_panel_1);
+//		panel.add(panel_1, gbc_panel_1);
 		GridBagLayout gbl_panel_1 = new GridBagLayout();
 		gbl_panel_1.columnWidths = new int[]{0, 0, 0, 0, 0, 10, 0, 0, 10, 0, 0, 0};
 		gbl_panel_1.rowHeights = new int[]{0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 0};
@@ -455,26 +465,7 @@ public class Mainwin {
 		gbc_comboBoxPrestets.gridy = 0;
 		panel_1.add(comboBoxPresets, gbc_comboBoxPrestets);
 
-		//		chckbxWriteRnaseqGraphs = new JCheckBox("write RNA-Seq graphs");
-		//		chckbxWriteRnaseqGraphs.setToolTipText(ToolTips.writeGraphsTip);
-		//		GridBagConstraints gbc_chckbxWriteRnaseqGraphs = new GridBagConstraints();
-		//		gbc_chckbxWriteRnaseqGraphs.gridwidth = 2;
-		//		gbc_chckbxWriteRnaseqGraphs.insets = new Insets(0, 0, 5, 5);
-		//		gbc_chckbxWriteRnaseqGraphs.gridx = 3;
-		//		gbc_chckbxWriteRnaseqGraphs.gridy = 0;
-		//		panel_1.add(chckbxWriteRnaseqGraphs, gbc_chckbxWriteRnaseqGraphs);
-
-
-
-		JLabel lblPanPrefix = new JLabel("PanID Prefix");
-		//TODO		lblCliffHeight.setToolTipText(ToolTips.stepHeightTip);
-		GridBagConstraints gbc_lblPanPrefix = new GridBagConstraints();
-		gbc_lblPanPrefix.insets = new Insets(0, 0, 5, 5);
-		gbc_lblPanPrefix.anchor = GridBagConstraints.EAST;
-		gbc_lblPanPrefix.gridx = 7;
-		gbc_lblPanPrefix.gridy = 0;
-		panel_1.add(lblPanPrefix, gbc_lblPanPrefix);
-
+	
 		panIdPrefix = new JTextField();
 		//TODO		panIdPrefix.setToolTipText(ToolTips.outputpathTip);
 		GridBagConstraints gbc_panIdPrefix = new GridBagConstraints();
@@ -548,7 +539,7 @@ public class Mainwin {
 		frmtdtxtstrMaximumGeneSize = new JTextField("20000");
 		//TODO		panIdPrefix.setToolTipText(ToolTips.outputpathTip);
 		GridBagConstraints gbc_frmtdtxtstrMaximumGeneSize = new GridBagConstraints();
-		gbc_frmtdtxtstrMaximumGeneSize.gridwidth = 3;
+		gbc_frmtdtxtstrMaximumGeneSize.gridwidth = 1;
 		gbc_frmtdtxtstrMaximumGeneSize.insets = new Insets(0, 0, 5, 5);
 		gbc_frmtdtxtstrMaximumGeneSize.fill = GridBagConstraints.HORIZONTAL;
 		gbc_frmtdtxtstrMaximumGeneSize.gridx = 8;
@@ -556,6 +547,151 @@ public class Mainwin {
 		panel_1.add(frmtdtxtstrMaximumGeneSize, gbc_frmtdtxtstrMaximumGeneSize);
 		frmtdtxtstrMaximumGeneSize.setColumns(10);
 
+		chchbxPerformeRefinement = new JCheckBox();
+		chchbxPerformeRefinement.setAction(new BlastDirectory());
+		GridBagConstraints gbc_chckbxPerformeRefinement = new GridBagConstraints();
+		gbc_chckbxPerformeRefinement.gridwidth = 1;
+		gbc_chckbxPerformeRefinement.anchor = GridBagConstraints.WEST;
+		gbc_chckbxPerformeRefinement.insets = new Insets(0, 0, 5, 5);
+		gbc_chckbxPerformeRefinement.gridx = 0;
+		gbc_chckbxPerformeRefinement.gridy = 5;
+		panel_1.add(chchbxPerformeRefinement, gbc_chckbxPerformeRefinement);
+
+
+		
+		JLabel lblBlastPath = new JLabel("Path to Blast");
+		//TODO		lblDataPath.setToolTipText(ToolTips.outputpathTip);
+		GridBagConstraints gbc_lblBlastPath = new GridBagConstraints();
+		gbc_lblBlastPath.insets = new Insets(0, 0, 5, 5);
+		gbc_lblBlastPath.anchor = GridBagConstraints.EAST;
+		gbc_lblBlastPath.gridx = 7;
+		gbc_lblBlastPath.gridy = 5;
+		panel_1.add(lblBlastPath, gbc_lblBlastPath);
+
+		txtBlastPath = new JTextField();
+		txtBlastPath.setToolTipText(ToolTips.outputpathTip);
+		GridBagConstraints gbc_txtBlastPath = new GridBagConstraints();
+		gbc_txtBlastPath.gridwidth = 5;
+		gbc_txtBlastPath.insets = new Insets(0, 0, 5, 5);
+		gbc_txtBlastPath.fill = GridBagConstraints.HORIZONTAL;
+		gbc_txtBlastPath.gridx = 8;
+		gbc_txtBlastPath.gridy = 5;
+		panel_1.add(txtBlastPath, gbc_txtBlastPath);
+		txtBlastPath.setColumns(10);
+		txtBlastPath.setEditable(false);
+
+		btnBlastFolder = new JButton("...");
+		GridBagConstraints gbc_btnBlastFolder = new GridBagConstraints();
+		gbc_btnBlastFolder.insets = new Insets(0, 0, 5, 0);
+		gbc_btnBlastFolder.gridx = 20;
+		gbc_btnBlastFolder.gridy = 5;
+		panel_1.add(btnBlastFolder, gbc_btnBlastFolder);
+		btnBlastFolder.setAction(new ChooseBlastFolder(txtBlastPath));
+//		btnBlastFolder.setToolTipText(ToolTips.alignmentfileTip);
+		btnBlastFolder.setEnabled(false);
+		
+		
+		
+		lblRefinementWindow = new JLabel("Refinement window");
+		//lblNumberOfCores.setToolTipText(ToolTips.numGenomesTip);
+		GridBagConstraints gbc_lblRefinementWindow = new GridBagConstraints();
+		gbc_lblRefinementWindow.gridwidth = 1;
+		gbc_lblRefinementWindow.anchor = GridBagConstraints.EAST;
+		gbc_lblRefinementWindow.insets = new Insets(0, 0, 5, 5);
+		gbc_lblRefinementWindow.gridx = 7;
+		gbc_lblRefinementWindow.gridy = 6;
+		panel_1.add(lblRefinementWindow, gbc_lblRefinementWindow);
+
+		refinementWindow = new JSpinner();
+		//cores.setToolTipText(ToolTips.numGenomesTip);
+		refinementWindow.setModel(new SpinnerNumberModel(100, 10, Integer.MAX_VALUE, 25));
+		GridBagConstraints gbc_refinementWindow = new GridBagConstraints();
+		gbc_refinementWindow.anchor = GridBagConstraints.WEST;
+		//	gbc_spinnerGenomes.insets = new Insets(0, 0, 5, 0);
+		gbc_refinementWindow.gridx = 8;
+		gbc_refinementWindow.gridy = 6;
+		panel_1.add(refinementWindow, gbc_refinementWindow);
+		refinementWindow.setEnabled(false);
+		
+		
+		JTabbedPane inputParameterTab = new JTabbedPane(JTabbedPane.TOP);
+		GridBagConstraints gbc_inputParameterTab = new GridBagConstraints();
+		gbc_inputParameterTab.insets = new Insets(0, 0, 5, 0);
+		gbc_inputParameterTab.gridwidth = 7;
+		gbc_inputParameterTab.fill = GridBagConstraints.BOTH;
+		gbc_inputParameterTab.gridx = 0;
+		gbc_inputParameterTab.gridy = 4;
+
+		panel.add(inputParameterTab, gbc_inputParameterTab);
+		inputParameterTab.addTab("Input",panel_files);
+		inputParameterTab.addTab("Parameter", panel_1);
+
+
+		
+		
+		
+		// Output
+
+		JPanel panel_2 = new JPanel();
+		panel_2.setBorder(new TitledBorder(null, "Output Settings", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+		GridBagConstraints gbc_panel_2 = new GridBagConstraints();
+		gbc_panel_2.insets = new Insets(0, 0, 5, 0);
+		gbc_panel_2.gridwidth = 7;
+		gbc_panel_2.fill = GridBagConstraints.BOTH;
+		gbc_panel_2.gridx = 0;
+		gbc_panel_2.gridy = 7;
+		panel.add(panel_2, gbc_panel_2);
+		GridBagLayout gbl_panel_2 = new GridBagLayout();
+		gbl_panel_2.columnWidths = new int[]{0, 0, 0, 0, 0, 10, 0, 0, 10, 0, 0, 0};
+		gbl_panel_2.rowHeights = new int[]{0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 0};
+		gbl_panel_2.columnWeights = new double[]{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE};
+		gbl_panel_2.rowWeights = new double[]{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE};
+		panel_2.setLayout(gbl_panel_2);
+		
+		
+		
+
+		JCheckBox chchbxWriteFrequencyMatrix = new JCheckBox("Save position-specific scoring matrix (PSSM)");
+		GridBagConstraints gbc_chckbxWriteFrequencyMatrix = new GridBagConstraints();
+		gbc_chckbxWriteFrequencyMatrix.gridwidth = 2;
+		gbc_chckbxWriteFrequencyMatrix.anchor = GridBagConstraints.WEST;
+		gbc_chckbxWriteFrequencyMatrix.insets = new Insets(0, 0, 5, 5);
+		gbc_chckbxWriteFrequencyMatrix.gridx = 0;
+		gbc_chckbxWriteFrequencyMatrix.gridy = 0;
+		panel_2.add(chchbxWriteFrequencyMatrix, gbc_chckbxWriteFrequencyMatrix);
+	
+		JCheckBox chchbxWriteMultiFastaDispensable = new JCheckBox("Save dispensable Genome");
+		chchbxWriteMultiFastaDispensable.setToolTipText(ToolTips.multiFastaDispensableTip);
+		GridBagConstraints gbc_chckbxWriteMultiFastaDispensable = new GridBagConstraints();
+		gbc_chckbxWriteMultiFastaDispensable.gridwidth = 1;
+		gbc_chckbxWriteMultiFastaDispensable.anchor = GridBagConstraints.EAST;
+		gbc_chckbxWriteMultiFastaDispensable.insets = new Insets(0, 0, 5, 5);
+		gbc_chckbxWriteMultiFastaDispensable.gridx = 0;
+		gbc_chckbxWriteMultiFastaDispensable.gridy = 1;
+
+		panel_2.add(chchbxWriteMultiFastaDispensable, gbc_chckbxWriteMultiFastaDispensable);
+
+		JLabel lblPanPrefix = new JLabel("PanID Prefix");
+		//TODO		lblCliffHeight.setToolTipText(ToolTips.stepHeightTip);
+		GridBagConstraints gbc_lblPanPrefix = new GridBagConstraints();
+		gbc_lblPanPrefix.insets = new Insets(0, 0, 5, 5);
+		gbc_lblPanPrefix.anchor = GridBagConstraints.EAST;
+		gbc_lblPanPrefix.gridx = 7;
+		gbc_lblPanPrefix.gridy = 0;
+		panel_1.add(lblPanPrefix, gbc_lblPanPrefix);
+
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 		/////
 
 		tabbedPane = new JTabbedPane(JTabbedPane.TOP);
@@ -564,7 +700,7 @@ public class Mainwin {
 		gbc_tabbedPane.gridwidth = 7;
 		gbc_tabbedPane.fill = GridBagConstraints.BOTH;
 		gbc_tabbedPane.gridx = 0;
-		gbc_tabbedPane.gridy = 7;
+		gbc_tabbedPane.gridy = 8;
 		panel.add(tabbedPane, gbc_tabbedPane);
 
 
@@ -574,7 +710,7 @@ public class Mainwin {
 		gbc_scrollPane_1.insets = new Insets(0, 0, 5, 0);
 		gbc_scrollPane_1.fill = GridBagConstraints.BOTH;
 		gbc_scrollPane_1.gridx = 0;
-		gbc_scrollPane_1.gridy = 8;
+		gbc_scrollPane_1.gridy = 9;
 		panel.add(scrollPane_1, gbc_scrollPane_1);
 
 		textAreaConsole = new JTextArea();
@@ -588,10 +724,10 @@ public class Mainwin {
 		gbc_panel_5.gridwidth = 7;
 		gbc_panel_5.fill = GridBagConstraints.BOTH;
 		gbc_panel_5.gridx = 0;
-		gbc_panel_5.gridy = 9;
+		gbc_panel_5.gridy = 10;
 		panel.add(panel_5, gbc_panel_5);
 		GridBagLayout gbl_panel_5 = new GridBagLayout();
-		gbl_panel_5.columnWidths = new int[]{0, 0, 0, 0, 0, 0};
+		gbl_panel_5.columnWidths = new int[]{0, 0, 0, 0, 0, 0,0};
 		gbl_panel_5.rowHeights = new int[]{0, 0};
 		gbl_panel_5.columnWeights = new double[]{0.0, 0.0, 1.0, 0.0, 0.0, Double.MIN_VALUE};
 		gbl_panel_5.rowWeights = new double[]{0.0, Double.MIN_VALUE};
@@ -627,112 +763,132 @@ public class Mainwin {
 		gbc_btnRun.gridy = 0;
 		panel_5.add(btnRun, gbc_btnRun);
 		btnRun.setAction(new RunFromGuiAction());
+		
+		JButton btnExit = new JButton("Exit");
+		GridBagConstraints gbc_btnExit = new GridBagConstraints();
+		gbc_btnExit.gridx = 5;
+		gbc_btnExit.gridy = 0;
+		panel_5.add(btnExit, gbc_btnExit);
+		btnExit.setAction(new ExitAction());
 	}
 
 	private class RefreshAction extends AbstractAction {
+		/**
+		 * 
+		 */
+		private static final long serialVersionUID = -2788766605857798245L;
 		public RefreshAction() {
 			putValue(NAME, "Refresh");
 			putValue(SHORT_DESCRIPTION, "Some short description");
 		}
 		public void actionPerformed(ActionEvent e) {
 
-			
-			
+
+
 			if(!(txtFastaPath.getText().equals("")) && !(txtXmfaFile.getText().equals(""))){
-			
+
 				String fasta_folder = txtFastaPath.getText();
+
+				if(fasta_folder.endsWith("/")){
+					fasta_folder.subSequence(0, fasta_folder.length()-1);
+				}
 				
 				File fasta_dir = new File(fasta_folder);
-				
+
 				String[] fasta_folder_content = fasta_dir.list(new FilenameFilter() {
-					
+
 					@Override
 					public boolean accept(File dir, String name) {
 						// TODO Auto-generated method stub
 						return (name.endsWith(".fna") || name.endsWith(".fa") || name.endsWith(".fasta"));
-						
-						
+
+
 					}
 				});
-				
-				
+
+
 				for(Component c : GUIHandler.theMainwin.tabbedPane.getComponents())
 				{
 					GenomeTab gt = (GenomeTab)c;
-		
-					
+
+
 					String gt_name = gt.txtGenomename.getText();
-					
+
 					if(gt_name.contains(".")){
-						
+
 						gt_name = gt_name.split("\\.")[0];
+						gt.txtGenomename.setText(gt_name);
 					}
 
 					for(String s : fasta_folder_content){
-						
+
 						if(s.contains(gt_name)){
-							
+
 							gt.txtGenomefasta.setText(fasta_folder + "/" + s);
-							
+
 						}
-						
+
 					}
-					
-					
+
+
 				}
-				
-				
+
+
 			}
 
 			if(!(txtGFFPath.getText().equals("")) && !(txtXmfaFile.getText().equals(""))){
-				
+
 				String gff_folder = txtGFFPath.getText();
-				
+
 				File gff_dir = new File(gff_folder);
-				
+
 				String[] gff_folder_content = gff_dir.list(new FilenameFilter() {
-					
+
 					@Override
 					public boolean accept(File dir, String name) {
 						// TODO Auto-generated method stub
-						return (name.endsWith(".gff") || name.endsWith(".gff3"));
-						
-						
+						return (name.endsWith(".gff") || name.endsWith(".gff3") || name.endsWith(".gb") || name.endsWith(".gbk"));
+
+
 					}
 				});
-				
+
 				for(Component c : GUIHandler.theMainwin.tabbedPane.getComponents())
 				{
 					GenomeTab gt = (GenomeTab)c;
-				
+
 					String gt_name = gt.txtGenomename.getText();
-					
+
 					if(gt_name.contains(".")){
-						
+
 						gt_name = gt_name.split("\\.")[0];
 					}
-					
+
 					for(String s : gff_folder_content){
-						
+
 						if(s.contains(gt_name)){
-							
+
 							gt.txtGenomeanno.setText(gff_folder +"/"+ s);
-							
+
 						}
-						
+
 					}
-					
-					
+
+
 				}
-				
-				
+
+
 			}
-			
+
 		}
 	}
-	
-	
+
+
 	private class GenomesSetAction extends AbstractAction {
+		/**
+		 * 
+		 */
+		private static final long serialVersionUID = -7242823398209492522L;
 		public GenomesSetAction() {
 			putValue(NAME, "Set");
 			putValue(SHORT_DESCRIPTION, "Some short description");
@@ -756,8 +912,102 @@ public class Mainwin {
 			GUIHandler.clearCache();
 		}
 	}
+	
+	
+	private class ExitAction extends AbstractAction {
+		/**
+		 * 
+		 */
+		private static final long serialVersionUID = -7242823398209492522L;
+		public ExitAction() {
+			putValue(NAME, "Exit");
+			
+		}
+		public void actionPerformed(ActionEvent e) {
 
+			int option = JOptionPane.showConfirmDialog(null,
+	                "Do you really want to close the program?",
+	                "Exit",
+	                JOptionPane.YES_NO_OPTION);
+			
+			if(option == JOptionPane.YES_OPTION) {
+				System.out.println("Bye, bye :-(");
+				System.exit(0);
+			}
+		}
+	}
+
+	private class BlastDirectory extends AbstractAction{
+
+		/**
+		 * 
+		 */
+		private static final long serialVersionUID = -8498539470128817022L;
+
+		public BlastDirectory() {
+			putValue(NAME, "Perform a refinement");
+			putValue(SHORT_DESCRIPTION, "Select if the overlapping orthologous groups should be refined");
+		}
+		
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			// TODO Auto-generated method stub
+			boolean b = GUIHandler.theMainwin.chchbxPerformeRefinement.isSelected();
+			GUIHandler.theMainwin.txtBlastPath.setEditable(b);
+			GUIHandler.theMainwin.btnBlastFolder.setEnabled(b);
+			GUIHandler.theMainwin.refinementWindow.setEnabled(b);
+			if(b){
+				GUIHandler.theMainwin.txtBlastPath.setBackground(Color.WHITE);
+			} else {
+				GUIHandler.theMainwin.txtBlastPath.setBackground(Color.lightGray);
+			}
+		}
+		
+	}
+	
+	
+	private class ChooseBlastFolder extends AbstractAction {
+
+		/**
+		 * 
+		 */
+		private static final long serialVersionUID = 4320672672779152784L;
+		
+		private int fileSelMode = JFileChooser.DIRECTORIES_ONLY;
+		JTextField myField;
+		
+		public ChooseBlastFolder(JTextField myField)
+		{
+			putValue(NAME, "...");
+			this.myField = myField;
+		}
+		
+
+		
+		
+		@Override
+		public void actionPerformed(ActionEvent arg0)
+		{
+			JFileChooser fc = new JFileChooser(Mainwin.lastFilePath);
+
+			fc.setFileSelectionMode(fileSelMode);
+
+			if(fc.showOpenDialog(null) == JFileChooser.APPROVE_OPTION)
+			{
+				myField.setText(fc.getSelectedFile().getAbsolutePath());
+				Mainwin.lastFilePath = fc.getSelectedFile().getParent();
+			}
+		}
+		
+		
+		
+	}
+	
 	private class MaxCoreSetAction extends AbstractAction {
+		/**
+		 * 
+		 */
+		private static final long serialVersionUID = -3030982665405418362L;
 		public MaxCoreSetAction() {
 			putValue(NAME, "Max");
 			putValue(SHORT_DESCRIPTION, "Some short description");
@@ -826,14 +1076,22 @@ public class Mainwin {
 			JOptionPane.showMessageDialog(null, "Please set PanID Prefix", "PanID Prefix is empty!", JOptionPane.WARNING_MESSAGE);
 			somethingWrong=true;
 		}
-		
+
 		if(this.txtDataPath.getText().equals("")){
 
 			JOptionPane.showMessageDialog(null, "Please set the Output Directory", "Output Directory is empty!", JOptionPane.WARNING_MESSAGE);
 			somethingWrong=true;
 		}
 
-
+		if( this.chchbxPerformeRefinement.isSelected() && this.txtBlastPath.getText().equalsIgnoreCase("")) {
+			
+			
+			JOptionPane.showMessageDialog(null, "Refinement was selected, but no path to local BLAST tool is given!", "Path to local BLAST tool is empty!", JOptionPane.WARNING_MESSAGE);
+			somethingWrong=true;
+			
+		}
+		
+		
 		return somethingWrong;
 	}
 
@@ -848,7 +1106,7 @@ public class Mainwin {
 
 		//xmfa
 		values.put("alignment", this.txtXmfaFile.getText());
-		values.put("outputDirectory", this.txtDataPath.getText());
+		values.put("output", this.txtDataPath.getText());
 
 		//id list
 		StringBuffer sb = new StringBuffer();
@@ -863,9 +1121,9 @@ public class Mainwin {
 			else
 				sb.append(","+((GenomeTab)c).txtAlgnId.getText());
 		}
-		values.put("idList", sb.toString());
+//		values.put("idList", sb.toString());
 
-		values.put("numberOfGenomes", ((Integer) this.spinnerGenomes.getValue()).toString());
+//		values.put("numberOfGenomes", ((Integer) this.spinnerGenomes.getValue()).toString());
 
 		//take genome and anno from first tab if conditions are compared
 		//	String firstFasta = ((GenomeTab)tabbedPane.getComponentAt(0)).txtGenomefasta.getText();
@@ -897,11 +1155,26 @@ public class Mainwin {
 		values.put("prefix", this.panIdPrefix.getText());
 		values.put("threads", ((Integer) this.cores.getValue()).toString());
 
-		if( this.preferredGenome  != null){
-			values.put("preferred_genome", this.preferredGenome);
+//		if( this.preferredGenome  != null){
+			values.put("preferred_genome", "1");//this.preferredGenome);
+//		} else {
+//			values.put("preferred_genome",((GenomeTab) tabbedPane.getComponentAt(0)).txtGenomefasta.getText());
+//		}
+		
+		
+		if( this.chchbxPerformeRefinement.isSelected() ){
+			
+			values.put("refinement", "true");
+			values.put("blast", this.txtBlastPath.getText());
+			values.put("refinement_window_size", String.valueOf(this.refinementWindow.getValue()));
+			
 		} else {
-			values.put("preferred_genome",((GenomeTab) tabbedPane.getComponentAt(0)).txtGenomefasta.getText());
+			
+			values.put("refinement", "false");
 		}
+		
+		
+		
 		return values;
 	}
 
@@ -913,7 +1186,7 @@ public class Mainwin {
 		if(Config.entryExists("projectName"))
 			this.txtProjectName.setText(Config.getString("projectName"));
 
-		this.spinnerGenomes.setValue(Config.getInt("numberOfGenomes"));
+		
 
 		this.btnSetNoGenomes.doClick();
 
@@ -932,38 +1205,68 @@ public class Mainwin {
 
 		//id list
 
-		String[] ids = Config.getString("idList").split(",");
+//		String[] ids = Config.getString("idList").split(",");
 
 
-		this.txtDataPath.setText(Config.getString("outputDirectory"));
+		this.txtDataPath.setText(Config.getString("output"));
 
 		GenomeTab gt;
-		ReplicateTab rt;
-		for(int i=0; i<ids.length; i++)
+
+		
+		int ids = Config.getGenomeSequenceFiles().size();
+		
+		this.spinnerGenomes.setValue(ids);
+		
+		GenomesSetAction gsa = new GenomesSetAction();
+		gsa.actionPerformed(null);
+		
+		
+		
+		for(int i=1; i<=ids; i++)
 		{
-			gt = (GenomeTab) tabbedPane.getComponentAt(i);
+			String id = String.valueOf(i);
+			
+			gt = (GenomeTab) tabbedPane.getComponentAt(i-1);
 
-			gt.txtAlgnId.setText(ids[i]);
+			gt.txtAlgnId.setText(id);
 
-			gt.txtGenomename.setText(Config.getString("outputPrefix_"+ids[i]));
+			gt.txtGenomename.setText(Config.getString("outputPrefix_"+id));
 
 			//			if(this.comboBoxStudy.getSelectedIndex()==0 || i==0)//for the first one in any case
 			//			{
-			gt.txtGenomefasta.setText(Config.getString("genome_"+ids[i]));
-			gt.txtGenomeanno.setText(Config.getString("annotation_"+ids[i]));
+			gt.txtGenomefasta.setText(Config.getString("genome_"+id ));
+			gt.txtGenomeanno.setText(Config.getString("annotation_"+id ));
 			//			}
 
-			if(this.preferredGenome.equals(gt.txtGenomefasta.getText())){
+//			if(this.preferredGenome.equals(gt.txtGenomefasta.getText())){
+//
+//				gt.prefGenome.setSelected(true);
+//
+//			}
 
-				gt.prefGenome.setSelected(true);
-
-			}
-
+			
 		}
+		
+		gt = (GenomeTab) tabbedPane.getComponentAt(0);
+		this.txtFastaPath.setText( gt.txtGenomefasta.getText().split(gt.txtGenomename.getText())[0]);
+		this.txtGFFPath.setText( gt.txtGenomeanno.getText().split(gt.txtGenomename.getText())[0]);
 
-		for(int i=0; i<ids.length; i++)
+		for(int i=1; i<=ids ; i++)
 		{
-			this.tabbedPane.setTitleAt(i, Config.getString("outputPrefix_"+ids[i]));
+			this.tabbedPane.setTitleAt(i-1, Config.getString("outputPrefix_"+String.valueOf(i)));
+		}
+		
+		
+		boolean refine = Config.getBoolean("refinement");
+
+		if(refine){
+			this.chchbxPerformeRefinement.setSelected(refine);
+			this.txtBlastPath.setText(Config.getString("blast"));
+			this.refinementWindow.setValue(Config.getRefinementWindowSize());
+			
+			this.txtBlastPath.setEditable(refine);
+			this.refinementWindow.setEnabled(refine);
+			this.btnBlastFolder.setEnabled(refine);
 		}
 
 	}

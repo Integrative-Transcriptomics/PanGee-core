@@ -29,7 +29,7 @@ import supergenome.XmfaParser;
 public class Initializer {
 
 	public static PrintStream out = null;
-	public static String PanGeeInfo = "PanGee v2.1.1  --  built 2014/09/19  --  http://it.inf.uni-tuebingen.de\n\n"; 
+	public static String PanGeeInfo = "PanGee v0.1.1 beta  --  built 2015/06/09  --  http://it.inf.uni-tuebingen.de\n\n"; 
 
 
 	public static void main(String[] args) throws Exception {
@@ -171,7 +171,9 @@ public class Initializer {
 			
 			out.println("Performing refinement iteration: " + iteration);
 			temp_number_of_groups = panG.getSuperGenes().size();
-			panG.superGenesBlastBasedRefinementProtein();
+			//panG.superGenesBlastBasedRefinementProtein();
+			panG.superGenesBlastBasedRefinementDNA();
+			
 			
 			if(init_size == panG.getSuperGenes().size()){
 				break;

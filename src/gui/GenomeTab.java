@@ -22,7 +22,7 @@ public class GenomeTab extends JPanel
 {
 	public static final String GenomeTab = null;
 
-	public static char[] repIDs = {'a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z'};
+//	public static char[] repIDs = {'a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z'};
 	
 	Mainwin myMainwin;
 	String id;
@@ -46,10 +46,10 @@ public class GenomeTab extends JPanel
 		super();
 		this.myMainwin = myMainwin;
 		
-		repTabs = new LinkedList<ReplicateTab>();
-		for(int i=0; i<numReps; i++)
-			repTabs.add(new ReplicateTab(this,Character.toString(repIDs[i])));
-		
+//		repTabs = new LinkedList<ReplicateTab>();
+//		for(int i=0; i<numReps; i++)
+//			repTabs.add(new ReplicateTab(this,Character.toString(repIDs[i])));
+//		
 		init();
 	}
 	
@@ -86,7 +86,7 @@ public class GenomeTab extends JPanel
 		txtGenomename.getDocument().addDocumentListener(new GenomeNameListener(this));
 		
 		
-		JLabel lblGenomefasta = new JLabel("genome FASTA");
+		JLabel lblGenomefasta = new JLabel("genome sequence");
 		lblGenomefasta.setToolTipText(ToolTips.genomeFASTATip);
 		GridBagConstraints gbc_lblGenomefasta = new GridBagConstraints();
 		gbc_lblGenomefasta.insets = new Insets(0, 0, 5, 5);
@@ -133,7 +133,7 @@ public class GenomeTab extends JPanel
 		this.add(txtAlgnId, gbc_txtAlgnId);
 		txtAlgnId.setColumns(10);
 		
-		JLabel lblGenomeanno = new JLabel("genome annotation (GFF)");
+		JLabel lblGenomeanno = new JLabel("annotation");
 		lblGenomeanno.setToolTipText(ToolTips.genomeAnnoTip);
 		GridBagConstraints gbc_lblGenomeanno = new GridBagConstraints();
 		gbc_lblGenomeanno.anchor = GridBagConstraints.EAST;
@@ -161,23 +161,23 @@ public class GenomeTab extends JPanel
 		gbc_btnGenomeanno.gridy = 1;
 		this.add(btnGenomeanno, gbc_btnGenomeanno);
 		
-		JLabel lblPreferedGenome = new JLabel("Choose as prefered genome");
-		GridBagConstraints gbc_lblPreferedGenome = new GridBagConstraints();
-		gbc_lblPreferedGenome.anchor = GridBagConstraints.WEST;
-		gbc_lblPreferedGenome.gridwidth = 4;
-		gbc_lblPreferedGenome.insets = new Insets(0, 0, 5, 5);
-		gbc_lblPreferedGenome.gridx = 0;
-		gbc_lblPreferedGenome.gridy = 3;
-		add(lblPreferedGenome, gbc_lblPreferedGenome);
-		
-		prefGenome = new JCheckBox("Prefered Genome", false);
-		prefGenome.setAction(new PrefGenomesSetAction());
-		GridBagConstraints gbc_prefGenome = new GridBagConstraints();
-		gbc_prefGenome.gridwidth = 3;
-		gbc_prefGenome.fill = GridBagConstraints.BOTH;
-		gbc_prefGenome.gridx = 2;
-		gbc_prefGenome.gridy = 3;
-		this.add(prefGenome, gbc_prefGenome);
+//		JLabel lblPreferedGenome = new JLabel("Choose as prefered genome");
+//		GridBagConstraints gbc_lblPreferedGenome = new GridBagConstraints();
+//		gbc_lblPreferedGenome.anchor = GridBagConstraints.WEST;
+//		gbc_lblPreferedGenome.gridwidth = 4;
+//		gbc_lblPreferedGenome.insets = new Insets(0, 0, 5, 5);
+//		gbc_lblPreferedGenome.gridx = 0;
+//		gbc_lblPreferedGenome.gridy = 3;
+//		add(lblPreferedGenome, gbc_lblPreferedGenome);
+//		
+//		prefGenome = new JCheckBox("Prefered Genome", false);
+//		prefGenome.setAction(new PrefGenomesSetAction());
+//		GridBagConstraints gbc_prefGenome = new GridBagConstraints();
+//		gbc_prefGenome.gridwidth = 3;
+//		gbc_prefGenome.fill = GridBagConstraints.BOTH;
+//		gbc_prefGenome.gridx = 2;
+//		gbc_prefGenome.gridy = 3;
+//		this.add(prefGenome, gbc_prefGenome);
 		
 		
 

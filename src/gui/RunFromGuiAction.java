@@ -17,7 +17,7 @@ public class RunFromGuiAction extends AbstractAction {
 
 	public RunFromGuiAction()
 	{
-		putValue(NAME, "RUN");
+		putValue(NAME, "Run");
 	}
 	
 	@Override

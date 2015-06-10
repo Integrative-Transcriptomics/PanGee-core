@@ -137,7 +137,7 @@ public class GenBankParser {
 				gbk.setPseudo();
 
 				//add other features
-			} else if (line.startsWith("/") && !(line.startsWith("/codon") || line.startsWith("/transl_table") ||line.startsWith("/pseudo") )){
+			} else if (line.startsWith("/") && !(line.startsWith("/codon") || line.startsWith("/transl_table") ||line.startsWith("/pseudo") || line.startsWith("/anticodon"))){
 
 				//read next line, if the feature is not complete and has a line break
 				if(!line.endsWith("\"")){
@@ -161,6 +161,7 @@ public class GenBankParser {
 				if(feature.length > 2){
 					System.out.println("A Feature entry contains a \"=\" in its description");
 					System.out.println("Please correct this by hand");
+					System.out.println(line);
 					System.exit(1);
 				}
 
@@ -219,7 +220,7 @@ public class GenBankParser {
 	 */
 	private static Location getLocation(String line) {
 
-		String coords_string = line.replaceAll(" +", " ").split(" ")[1];
+		String coords_string = line.replaceAll(" +", " ").replaceAll("<", "").replaceAll(">", "").split(" ")[1];
 
 		Location res;
 		String[] coords_array;
@@ -372,7 +373,7 @@ public class GenBankParser {
 
 		public Gene toGene(String source, String genomeID){
 
-	
+			
 			Gene g = new Gene(source,source,this.getLocusTag(),this.getGeneName(),this.getType(), this.locus.getStart(),this.locus.getStop(),this.locus.getStrand(),genomeID,this.getDescription());
 			
 		
@@ -380,17 +381,22 @@ public class GenBankParser {
 		}
 
 		private String getType() {
-			// TODO Auto-generated method stub
-			return null;
+			if(this.type != null){
+				return this.type;
+			} else {
+				return "";
+			}
 		}
 
 		private String getLocusTag() {
 			
 			if(this.locusTag != null){
 				return this.locusTag;
-			} else {
-				return "";
-			}
+			} else {// if (this.type.equalsIgnoreCase("misc_feature")) {
+				return this.type;
+			}// else {
+//				return "";
+//			}
 		}
 
 		private String getDescription() {
@@ -404,8 +410,8 @@ public class GenBankParser {
 
 		private String getGeneName() {
 			
-			if(this.type != null){
-				return this.type;
+			if(this.gene_name != null){
+				return this.gene_name;
 			} else {
 				return "";
 			}

@@ -21,9 +21,13 @@ public class BlastBasedRefinement {
 	private HashSet<SuperGenomifiedGene> refinedGenes = new HashSet<SuperGenomifiedGene>();
 	private LinkedList<SuperGene> removeList = new LinkedList<SuperGene>();
 
+	private int localRefinementWindow;
+	
 	public BlastBasedRefinement(PanGenome panG){
 		this.out = Initializer.out;
 		this.panG = panG;
+		
+		this.localRefinementWindow = Config.getRefinementWindowSize();
 
 	}
 
@@ -102,6 +106,10 @@ public class BlastBasedRefinement {
 		for(SuperGenomifiedGene query : this.adjacenceBlastHitMap.keySet()){
 
 			SuperGene sg_query = this.panG.getSuperGeneMap().get(query.getPanId());
+			
+			//important for the refinement window
+			int pos_query = this.panG.getSuperGenes().indexOf(sg_query);
+			
 
 			LinkedList<BlastHit> hitList = this.adjacenceBlastHitMap.get(query);
 			LinkedList<BlastHit> unsuitedHits = new LinkedList<BlastHit>();
@@ -110,7 +118,9 @@ public class BlastBasedRefinement {
 			for(BlastHit hit : hitList){
 
 				SuperGene sg_hit = this.panG.getSuperGeneMap().get(hit.getHit().getPanId());
-
+				int pos_hit = this.panG.getSuperGenes().indexOf(sg_hit);
+				
+				
 				if(hit.getHit().getPanId().equals(query.getPanId())){
 					//hit is already in the group
 					unsuitedHits.add(hit);
@@ -118,6 +128,12 @@ public class BlastBasedRefinement {
 					
 				}
 
+				if(Math.abs(pos_query - pos_hit) > this.localRefinementWindow && Math.abs(pos_query - pos_hit) > this.panG.getSuperGenes().size() - this.localRefinementWindow){
+					//both groups are not within the refinement window
+					unsuitedHits.add(hit);
+					continue;
+				}
+				
 				if(SuperGene.containGeneFromSameGenome(sg_query, sg_hit)){
 					//SuperGenes of query and hit share a gene from the same strain
 					unsuitedHits.add(hit);
@@ -238,7 +254,7 @@ public class BlastBasedRefinement {
 	
 	private void refineGroups(SuperGenomifiedGene query, LinkedList<BlastHit> hits){
 
-		//TODO make sure that the only the representative geńes are being used
+		//TODO make sure that the only the representative ge��es are being used
 		String q_genomeID = query.getGenomeID();
 		String q_panID = query.getPanId();
 

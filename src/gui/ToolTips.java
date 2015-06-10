@@ -54,6 +54,8 @@ public class ToolTips
 
 	
 	public static String Tip = getFormatedToolTip("");
+	public static String multiFastaDispensableTip = getFormatedToolTip("Save the aligned sequences in a Multi-FASTA file");
+;
 	
 	public static String getFormatedToolTip(String toolText)
 	{
