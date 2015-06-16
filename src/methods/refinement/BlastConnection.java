@@ -38,7 +38,7 @@ public class BlastConnection {
 	private static final String representativeQueryFile = "representative_query.fasta";
 	//TODO
 	private String blast_path = Config.getString("blast");//"/home/hennig/Programme/ncbi-blast-2.2.29+/bin/";
-
+	private LinkedList<SuperGenomifiedGene> queryList;
 
 	public BlastConnection(PanGenome panG, boolean representative, boolean protein) throws Exception {
 		out = Initializer.out;
@@ -74,6 +74,10 @@ public class BlastConnection {
 
 	}
 	
+	
+	public LinkedList<SuperGenomifiedGene> getQueryList(){
+		return this.queryList;
+	}
 	
 	private void getOrphans(){
 
@@ -406,6 +410,9 @@ public class BlastConnection {
 	
 	private boolean blastRepresentativeGenes(boolean protein) throws Exception{
 		
+		//TODO Re-factor and parallelize
+		
+		
 		//TODO change to blastp
 		String program = "./blastn";
 
@@ -504,6 +511,7 @@ public class BlastConnection {
 	private void createAdjacenceBlastHitMap(boolean protein) throws Exception{
 
 		this.adjacenceBlastHitMap =  new HashMap<SuperGenomifiedGene, LinkedList<BlastHit>>();
+		this.queryList = new LinkedList<SuperGenomifiedGene>();
 		
 		BufferedReader br = new BufferedReader(new FileReader(Config.getOutputDirectory() + refinementDir + outputFile));
 
@@ -527,7 +535,7 @@ public class BlastConnection {
 				hit_list.add(new BlastHit(hit, tmp_line, protein));
 				
 				this.adjacenceBlastHitMap.put(query, hit_list);
-				
+				this.queryList.add(query);
 			}
 			
 			

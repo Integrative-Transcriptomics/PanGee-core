@@ -109,6 +109,8 @@ public class PanGenome {
 				//TODO change gff parser!!
 				if(seq.length() % 3 == 0){
 					//gene can be transcribed
+					//but save also DNA Sequence!!!
+					sg.setRepresentativeDNASeq(seq);
 					sg.setRepresentativeProteinSeq(Gene.translateToProteinSeq(seq));
 					break;
 				} else {

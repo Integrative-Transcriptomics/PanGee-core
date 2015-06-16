@@ -163,18 +163,18 @@ public class ParallizedOverlap {
 			this.addOrthologsToOutput(sg);
 		}
 
-		
-		
-//		updateAllSuperGenes((LinkedList<SuperGene>) this.panG.getSuperGenes());
-		
+
+
+		//		updateAllSuperGenes((LinkedList<SuperGene>) this.panG.getSuperGenes());
+
 		SuperIdDistributor distributor = new SuperIdDistributor(this.getAllOrthologs(true),
 				panG.getGenomeMap(), panG.getAnnotationMap(), panG.getSuperG(), Parameters.prefix);
 
 		distributor.setSuperGenes(this.getAllOrthologs(true));
 		distributor.distributeIds();
-		
-		
-		
+
+
+
 		out.println("Done!");
 
 	}
@@ -450,7 +450,11 @@ public class ParallizedOverlap {
 
 			}
 
+
+
 		}
+
+
 
 		public void run(){
 
@@ -462,6 +466,8 @@ public class ParallizedOverlap {
 				//lock the list and get a gene that was not already processed
 				synchronized (ssgs) {
 
+
+					//get first gene from the list
 					if(ssgs.size() > 0){
 						ssg = ssgs.getFirst();
 						ssgs.removeFirst();
@@ -470,10 +476,8 @@ public class ParallizedOverlap {
 					}
 
 
-
+					//look if the gene was not already been processed
 					while(usedGenes.contains(ssg) && ssgs.size() > 0){
-
-
 
 						if(ssgs.size() > 0){
 							ssg = ssgs.getFirst();
@@ -500,7 +504,7 @@ public class ParallizedOverlap {
 						continue;
 					}  
 
-					
+
 					//add the current gene to the processed genes
 					//and all the overlapping genes because they will end in the same OverlappingGroup
 					synchronized (usedGenes) {
@@ -536,7 +540,7 @@ public class ParallizedOverlap {
 					t_ssg.add(ssg);
 					LinkedList<String> id_ssg = new LinkedList<String>();
 					id_ssg.add(ssg.getGenomeID());
-				
+
 					//create a SuperGene for that orphan
 					SuperGene sg = new SuperGene(ssg.getSource(), ssg.getOrigin(), ssg.getId(), ssg.getName(), ssg.getType(), ssg.getStart(), ssg.getEnd(), ssg.getStrand(), ssg.getDescription(), t_ssg, id_ssg);
 
@@ -545,13 +549,13 @@ public class ParallizedOverlap {
 					}
 
 
-				//construct a OverlappingGroup and add it to the set	
+					//construct a OverlappingGroup and add it to the set	
 				} else {
 
 
 					OverlappingGroup og = gatherGenesForOverlap(ssg);
 
-					
+
 					synchronized (ovg) {
 
 						//check if this OverlappingGroup is not already ready present in the set
@@ -569,6 +573,8 @@ public class ParallizedOverlap {
 							inOVG.add(g);
 
 						}
+
+
 						if(toAdd){
 							ovg.add(og);
 						}
@@ -620,7 +626,7 @@ public class ParallizedOverlap {
 		startList.add(ssg);
 		tmp_set.add(ssg);
 
-	
+
 		for(SuperGenomifiedGene s : overlappingMap.get(ssg)){
 
 			if(tooLong(s)){
@@ -694,7 +700,7 @@ public class ParallizedOverlap {
 
 	}
 
-	
+
 	/**
 	 * parallelization of processing the OverlappingGroups
 	 * 
@@ -1050,7 +1056,7 @@ public class ParallizedOverlap {
 		return this.panG.getSuperGenes();
 	}
 
-	
+
 	/**
 	 * parallelization of processing the OverlappingGroups
 	 * 
@@ -1091,7 +1097,7 @@ public class ParallizedOverlap {
 	private class MyRunnableUpdateSuperGenes implements Runnable {
 
 		LinkedList<SuperGene> sg;
-		
+
 
 		public MyRunnableUpdateSuperGenes(LinkedList<SuperGene> sg){
 
@@ -1102,33 +1108,33 @@ public class ParallizedOverlap {
 		public void run(){
 
 			while(sg.size() > 0){
-				
+
 				SuperGene tmp;
-				
-				
+
+
 				synchronized (sg) {
-					
-					
+
+
 					if(sg.size() > 0){
 						tmp = sg.getFirst();
 						sg.removeFirst();
 					} else {
 						break;
 					}
-					
+
 				}
-				
+
 				if(tmp != null){
-					
+
 					tmp.setAttributes();
 					updateDescriptions(tmp);
-					
+
 				}
-				
+
 			}
 
 		}
 	}
 
-	
+
 }
