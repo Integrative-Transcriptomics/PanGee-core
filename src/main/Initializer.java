@@ -171,8 +171,8 @@ public class Initializer {
 			
 			out.println("Performing refinement iteration: " + iteration);
 			temp_number_of_groups = panG.getSuperGenes().size();
-//			panG.superGenesBlastBasedRefinementProtein();
-			panG.superGenesBlastBasedRefinementDNA();
+			panG.superGenesBlastBasedRefinementProtein();
+//			panG.superGenesBlastBasedRefinementDNA();
 			
 			
 			if(init_size == panG.getSuperGenes().size()){

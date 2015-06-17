@@ -56,7 +56,7 @@ public class BlastBasedRefinement {
 
 		BlastConnection blastSearch = new BlastConnection(panG,true,false);
 		this.adjacenceBlastHitMap = blastSearch.getAdjacenceBlastHitMap();
-
+		this.query_list = blastSearch.getQueryList();
 
 		refineBestBiDirectionalGroups();
 
@@ -369,6 +369,12 @@ public class BlastBasedRefinement {
 
 	private boolean isBestBidirectionalHit(SuperGenomifiedGene ssg, BlastHit hit){
 
+		if(!this.adjacenceBlastHitMap.containsKey(hit.getHit())){
+			
+			System.out.println("We got a badass!  " + ssg.getId());
+			return false;
+		}
+		
 		if(this.adjacenceBlastHitMap.get(hit.getHit()).size() == 0){
 			return false;
 		}
