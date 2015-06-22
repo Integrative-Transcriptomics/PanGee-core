@@ -294,6 +294,14 @@ public class Config
 		return Integer.parseInt(value);
 		
 	}
+
+	public static boolean getRefinementTypeProtein() {
+		String value = values.get("refinement_type_protein");
+		if(value==null||value.length()==0)
+			return false;
+		
+		return value.equalsIgnoreCase("true");
+	}
 	
 //	private static void writeConfigFile()
 //	{

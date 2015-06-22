@@ -115,22 +115,22 @@ public class Initializer {
 
 
 		if(Config.saveFrequency()){
-		
-		XMFADispensable xmfaGenes = new XMFADispensable(panG);
-		xmfaGenes.exportDispensableGenesMultiFasta(Config.getOutputDirectory());
-		xmfaGenes.exportDispensableGenesMultiFastaWithoutCore(Config.getOutputDirectory());
 
-		XMFACore xmfaCore = new XMFACore(panG);
-		xmfaCore.exportGeneXMFA(Config.getOutputDirectory());
-		xmfaCore.exportGenomeXMFA(Config.getOutputDirectory());
-		
-		panG.writeFrequencyMatrices();
+			XMFADispensable xmfaGenes = new XMFADispensable(panG);
+			xmfaGenes.exportDispensableGenesMultiFasta(Config.getOutputDirectory());
+			xmfaGenes.exportDispensableGenesMultiFastaWithoutCore(Config.getOutputDirectory());
+
+			XMFACore xmfaCore = new XMFACore(panG);
+			xmfaCore.exportGeneXMFA(Config.getOutputDirectory());
+			xmfaCore.exportGenomeXMFA(Config.getOutputDirectory());
+
+			panG.writeFrequencyMatrices();
 		}
 		//		savingSnapshot(Config.getOutputDirectory(), panG);
 
 		if (Config.performingRefinement()){
 
-			 refine(Config.getOutputDirectory(),  panG);
+			refine(Config.getOutputDirectory(),  panG);
 
 		}
 
@@ -154,55 +154,62 @@ public class Initializer {
 	}
 
 	private static void refine(String outputDirectory, PanGenome panG) throws Exception{
-		
+
 		int temp_number_of_groups = 0;
-	
+
 		panG.setRepresentative();
-		
+
 		//out.println("Creating FASTA Files for BLAST");
 		out.println("Performing refinement of SuperGenes");
-		
-		
+
+
 		int init_size = panG.getSuperGenes().size();
 		int iteration = 1;
 		out.println("Initial number of SuperGene groups: " + init_size);
-	
+
 		while(temp_number_of_groups != panG.getSuperGenes().size()){
-			
+
 			out.println("Performing refinement iteration: " + iteration);
 			temp_number_of_groups = panG.getSuperGenes().size();
-			panG.superGenesBlastBasedRefinementProtein();
-//			panG.superGenesBlastBasedRefinementDNA();
-			
-			
+
+			if(Config.getRefinementTypeProtein()){
+
+				panG.superGenesBlastBasedRefinementProtein();
+
+			} else {
+
+				panG.superGenesBlastBasedRefinementDNA();
+
+			}
+
 			if(init_size == panG.getSuperGenes().size()){
 				break;
 			}
 			out.println("Current number of SuperGene groups: " +  panG.getSuperGenes().size());
 			iteration++;
-			
+
 		}
-		
+
 		temp_number_of_groups = 0;
-		
+
 		while(temp_number_of_groups != panG.getSuperGenes().size()){
-			
+
 			out.println("Performing refinement iteration: " + iteration);
 			temp_number_of_groups = panG.getSuperGenes().size();
 			panG.superGenesBlastBasedRefinementDNA();
-			
+
 			if(init_size == panG.getSuperGenes().size()){
 				break;
 			}
 			out.println("Current number of SuperGene groups: " +  panG.getSuperGenes().size());
 			iteration++;
 		}
-		
+
 		out.println("Refinement of SuperGenes finished!");
 		PanGenome.savingSnapshot(Config.getOutputDirectory(), "superGenes_refined", panG);
 		PanGenomeOutput pgo = new PanGenomeOutput(outputDirectory+"Refinement/",panG);
 		pgo.writeAll();
-		
+
 	}
 
 	private static void writeCoreGenomeXMFA(String outputDirectory, PanGenome panG) throws Exception{
@@ -212,7 +219,7 @@ public class Initializer {
 		export.exportGenomeXMFA(outputDirectory);
 
 	}
-	
+
 
 	private static void savingSnapshot(String outputDirectory, PanGenome panG) throws Exception{
 
@@ -238,7 +245,7 @@ public class Initializer {
 		panG = importer.getPanGee();
 
 		Collections.sort(panG.getSuperGenes());
-		
+
 		return panG;
 
 	}

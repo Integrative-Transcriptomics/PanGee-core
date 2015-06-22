@@ -148,6 +148,8 @@ public class ParallizedOverlap {
 
 		ovgs.add(bigOVG);
 
+		
+
 		//Calculate all SuperGenes from the OverlappingGroups and add the previous found Orphans (also SuperGenes)
 		out.println("Creating SuperGenes");
 		calculateSuperGenes(ovgs);
@@ -454,8 +456,7 @@ public class ParallizedOverlap {
 
 		}
 
-
-
+		//new version
 		public void run(){
 
 			//over all genes
@@ -475,61 +476,64 @@ public class ParallizedOverlap {
 						break;
 					}
 
+					synchronized (usedGenes) {
 
-					//look if the gene was not already been processed
-					while(usedGenes.contains(ssg) && ssgs.size() > 0){
 
-						if(ssgs.size() > 0){
-							ssg = ssgs.getFirst();
-							ssgs.removeFirst();
+						//look if the gene was not already been processed
+						while(usedGenes.contains(ssg) && ssgs.size() > 0){
 
-						} else {
+							if(ssgs.size() > 0){
+								ssg = ssgs.getFirst();
+								ssgs.removeFirst();
+
+							} else {
+								break;
+							}
+
+						}
+
+
+						if(!(ssgs.size()>0)){
 							break;
 						}
 
 					}
 
 
-					if(!(ssgs.size()>0)){
-						break;
-					}
-
-					//to long genes are treated separately 
-					if (tooLong(ssg)){
-
-						synchronized (bigGenes) {
-							bigGenes.add(ssg);
-						}
-
-						continue;
-					}  
-
-
-					//add the current gene to the processed genes
-					//and all the overlapping genes because they will end in the same OverlappingGroup
-					synchronized (usedGenes) {
-
-						usedGenes.add(ssg);
-
-						//only if the current genes occurs in the OverlappingMap
-						if(overlappingMap.containsKey(ssg)){
-
-							for(SuperGenomifiedGene s : overlappingMap.get(ssg)){
-
-								//check if the overlapping genes are no orphans
-								if(overlappingMap.get(s) == null || overlappingMap.get(s).isEmpty()){
-									out.println("Orphan in Adjacence List!");
-									System.exit(1);
-								}
-
-								usedGenes.add(s);
-							}
-						} 
-					}
-
-
 				}
 
+				//to long genes are treated separately 
+				if (tooLong(ssg)){
+
+					synchronized (bigGenes) {
+						bigGenes.add(ssg);
+					}
+
+					continue;
+				}  
+
+
+				//add the current gene to the processed genes
+				//and all the overlapping genes because they will end in the same OverlappingGroup
+				synchronized (usedGenes) {
+
+					usedGenes.add(ssg);
+
+					//only if the current genes occurs in the OverlappingMap
+					if(overlappingMap.containsKey(ssg)){
+
+						for(SuperGenomifiedGene s : overlappingMap.get(ssg)){
+
+							//check if the overlapping genes are no orphans
+							if(overlappingMap.get(s) == null || overlappingMap.get(s).isEmpty()){
+								out.println("Orphan in Adjacence List!");
+								System.exit(1);
+							}
+
+							usedGenes.add(s);
+						}
+					} 
+				}
 
 
 
@@ -562,7 +566,10 @@ public class ParallizedOverlap {
 						boolean toAdd = true;
 						for(SuperGenomifiedGene g : og.getStartList()){
 
-							usedGenes.add(g);
+							synchronized (usedGenes) {
+								usedGenes.add(g);
+							}
+
 
 							if(inOVG.contains(g)){
 								toAdd = false;
@@ -588,6 +595,142 @@ public class ParallizedOverlap {
 			}
 
 		}
+
+
+
+		//old
+		//		public void run(){
+		//
+		//			//over all genes
+		//			while(ssgs.size() > 0){
+		//
+		//				SuperGenomifiedGene ssg;
+		//
+		//				//lock the list and get a gene that was not already processed
+		//				synchronized (ssgs) {
+		//
+		//
+		//					//get first gene from the list
+		//					if(ssgs.size() > 0){
+		//						ssg = ssgs.getFirst();
+		//						ssgs.removeFirst();
+		//					} else {
+		//						break;
+		//					}
+		//
+		//
+		//					//look if the gene was not already been processed
+		//					while(usedGenes.contains(ssg) && ssgs.size() > 0){
+		//
+		//						if(ssgs.size() > 0){
+		//							ssg = ssgs.getFirst();
+		//							ssgs.removeFirst();
+		//
+		//						} else {
+		//							break;
+		//						}
+		//
+		//					}
+		//
+		//
+		//					if(!(ssgs.size()>0)){
+		//						break;
+		//					}
+		//
+		//					//to long genes are treated separately 
+		//					if (tooLong(ssg)){
+		//
+		//						synchronized (bigGenes) {
+		//							bigGenes.add(ssg);
+		//						}
+		//
+		//						continue;
+		//					}  
+		//
+		//
+		//					//add the current gene to the processed genes
+		//					//and all the overlapping genes because they will end in the same OverlappingGroup
+		//					synchronized (usedGenes) {
+		//
+		//						usedGenes.add(ssg);
+		//
+		//						//only if the current genes occurs in the OverlappingMap
+		//						if(overlappingMap.containsKey(ssg)){
+		//
+		//							for(SuperGenomifiedGene s : overlappingMap.get(ssg)){
+		//
+		//								//check if the overlapping genes are no orphans
+		//								if(overlappingMap.get(s) == null || overlappingMap.get(s).isEmpty()){
+		//									out.println("Orphan in Adjacence List!");
+		//									System.exit(1);
+		//								}
+		//
+		//								usedGenes.add(s);
+		//							}
+		//						} 
+		//					}
+		//
+		//
+		//				}
+		//
+		//
+		//
+		//
+		//				//case that the gene is an orphan
+		//				if (!overlappingMap.containsKey(ssg)){
+		//
+		//					LinkedList<SuperGenomifiedGene> t_ssg = new LinkedList<SuperGenomifiedGene>();
+		//					t_ssg.add(ssg);
+		//					LinkedList<String> id_ssg = new LinkedList<String>();
+		//					id_ssg.add(ssg.getGenomeID());
+		//
+		//					//create a SuperGene for that orphan
+		//					SuperGene sg = new SuperGene(ssg.getSource(), ssg.getOrigin(), ssg.getId(), ssg.getName(), ssg.getType(), ssg.getStart(), ssg.getEnd(), ssg.getStrand(), ssg.getDescription(), t_ssg, id_ssg);
+		//
+		//					synchronized (orphans) {
+		//						orphans.add(sg);
+		//					}
+		//
+		//
+		//					//construct a OverlappingGroup and add it to the set	
+		//				} else {
+		//
+		//
+		//					OverlappingGroup og = gatherGenesForOverlap(ssg);
+		//
+		//
+		//					synchronized (ovg) {
+		//
+		//						//check if this OverlappingGroup is not already ready present in the set
+		//						boolean toAdd = true;
+		//						for(SuperGenomifiedGene g : og.getStartList()){
+		//
+		//							usedGenes.add(g);
+		//
+		//							if(inOVG.contains(g)){
+		//								toAdd = false;
+		//								break;
+		//
+		//							} 
+		//
+		//							inOVG.add(g);
+		//
+		//						}
+		//
+		//
+		//						if(toAdd){
+		//							ovg.add(og);
+		//						}
+		//
+		//					}
+		//
+		//
+		//				}
+		//
+		//
+		//			}
+		//
+		//		}
 	}
 
 
@@ -762,6 +905,8 @@ public class ParallizedOverlap {
 				System.exit(1);
 			}
 
+			//			synchronized (ovg) {
+
 			while(ovg.size()>0){
 
 				OverlappingGroup tmp_ovg;
@@ -811,6 +956,7 @@ public class ParallizedOverlap {
 
 				}
 			}
+			//			}//
 		}
 	}
 

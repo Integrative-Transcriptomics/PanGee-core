@@ -4,10 +4,10 @@ import datastructure.Gene;
 import datastructure.SuperGene;
 import datastructure.SuperGenomifiedGene;
 
-
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-
+import main.Config;
 import supergenome.SuperGenome;
 
 /**
@@ -137,6 +137,8 @@ public class OverlappingGroup {
 	public List<SuperGene> generateOrthologGroups(){
 
 		//System.out.println(this.startList.size());
+		Collections.sort(this.startList);
+		
 		
 		// Create for all genes their SuperGenome positions (essential for the
 		// complex overlap), only needed when the matrix is not set
@@ -158,13 +160,15 @@ public class OverlappingGroup {
 		this.createGuideTree();
 		int a = 0;
 
-		double[][] startDistanceMatrix = new double[1][1];
+//		double[][] startDistanceMatrix = new double[1][1];
 		
-		if(this.statistic){
-			
-			startDistanceMatrix = this.distanceMatrix;
-			
-		}
+//		if(true){
+//			
+//		//	startDistanceMatrix = this.distanceMatrix.clone();
+//			writeOverlappingGroupStatistic(this.distanceMatrix);
+//				
+//
+//		}
 		
 		// as long as either nothing can be merged or the tree is only one node
 		// left
@@ -218,11 +222,7 @@ public class OverlappingGroup {
 		List<SuperGene> result = this.convertGuideTreeToOrthologs();
 
 
-		if(statistic){
-			
-			writeOverlappingGroupStatistic(startDistanceMatrix, result);
-			
-		}
+
 		
 		return result;
 	}
@@ -427,7 +427,9 @@ public class OverlappingGroup {
 	private void writeOverlappingGroupStatistic(double[][] distMat, List<SuperGene> orthos){
 		
 		try {
-			BufferedWriter bw = new BufferedWriter(new FileWriter(statisticFilePath, true));
+			
+			String curr_dir = Config.getOutputDirectory();
+			BufferedWriter bw = new BufferedWriter(new FileWriter(curr_dir + "Overlapping_groups.txt", true));
 			
 			
 			bw.write(">OverlappingGroup: \t");
@@ -448,6 +450,7 @@ public class OverlappingGroup {
 						bw.write(this.startList.get(i).getId() + "\t");
 						
 					} 
+					
 					
 					if(j == distMat[i].length-1){
 						bw.write(distMat[i][j] + "\n");
@@ -481,6 +484,57 @@ public class OverlappingGroup {
 		}
 		
 	}
+	
+	private void writeOverlappingGroupStatistic(double[][] distMat){
+		
+		try {
+			
+			String curr_dir = Config.getOutputDirectory();
+			BufferedWriter bw = new BufferedWriter(new FileWriter(curr_dir + "Overlapping_groups.txt", true));
+			
+			
+			bw.write(">OverlappingGroup: \t");
+			
+			for(SuperGenomifiedGene sg : this.startList){
+				
+				bw.write(sg.getId() + "\t");
+				
+			}
+			
+			bw.write("\n\n");
+			
+			for (int i = 0; i < distMat.length; i++) {
+				for (int j = 0; j < distMat.length; j++) {
+					
+					if(j == 0){
+						
+						bw.write(this.startList.get(i).getId() + "\t");
+						
+					} 
+					
+					
+					if(j == distMat[i].length-1){
+						bw.write(distMat[i][j] + "\n");
+					} else {
+						bw.write(distMat[i][j] + "\t");
+					}
+					
+				}
+			}
+			
+			
+			bw.write("\n");
+			
+			bw.flush();
+			bw.close();
+			
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+	}
+	
 	
 	interface OrthologyGroup {
 	}

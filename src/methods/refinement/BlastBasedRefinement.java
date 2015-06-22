@@ -111,7 +111,7 @@ public class BlastBasedRefinement {
 		 */
 		
 		
-		//for every query gene
+//		//for every query gene
 //		for(SuperGenomifiedGene query : this.adjacenceBlastHitMap.keySet()){
 //
 //			SuperGene sg_query = this.panG.getSuperGeneMap().get(query.getPanId());
@@ -176,8 +176,14 @@ public class BlastBasedRefinement {
 //
 //		}
 		
+		LinkedList<SuperGenomifiedGene> queryL = new LinkedList<SuperGenomifiedGene>();
+	
 		
-		MyRunnablefilterBlastHits parallelFilter = new MyRunnablefilterBlastHits(this.adjacenceBlastHitMap, this.query_list, this.panG.getSuperGenes(), this.panG.getSuperGeneMap(), this.localRefinementWindow);
+		for(SuperGenomifiedGene ssg : this.query_list){
+			queryL.add(ssg);
+		}
+		
+		MyRunnablefilterBlastHits parallelFilter = new MyRunnablefilterBlastHits(this.adjacenceBlastHitMap, queryL, this.panG.getSuperGenes(), this.panG.getSuperGeneMap(), this.localRefinementWindow);
 
 		
 		Thread[] threadPool = new Thread[Math.min(Parameters.threads, this.query_list.size())];
@@ -327,10 +333,16 @@ public class BlastBasedRefinement {
 
 		HashSet<SuperGene> refinedGroups = new HashSet<SuperGene>();
 
+		Collections.sort(this.query_list);
 
-
-		for(SuperGenomifiedGene query : this.adjacenceBlastHitMap.keySet()){
-
+//		for(SuperGenomifiedGene query : this.adjacenceBlastHitMap.keySet()){
+		
+		for(SuperGenomifiedGene query : this.query_list){
+//	
+//			if(!this.adjacenceBlastHitMap.containsKey(query)){
+//				System.out.println("What is going on with: " + query.getId());
+//			}
+			
 			SuperGene sg_query = this.panG.getSuperGeneMap().get(query.getPanId());
 
 
@@ -369,11 +381,6 @@ public class BlastBasedRefinement {
 
 	private boolean isBestBidirectionalHit(SuperGenomifiedGene ssg, BlastHit hit){
 
-		if(!this.adjacenceBlastHitMap.containsKey(hit.getHit())){
-			
-			System.out.println("We got a badass!  " + ssg.getId());
-			return false;
-		}
 		
 		if(this.adjacenceBlastHitMap.get(hit.getHit()).size() == 0){
 			return false;
