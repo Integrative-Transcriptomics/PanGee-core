@@ -532,7 +532,8 @@ public class Gene implements Comparable<Gene>
 			}else if (this.getEnd()> o.getEnd()) {
 				return 1;
 			}else{
-				return 0;
+								
+				return this.id.compareTo(o.getId());
 			}
 		}else if (this.getStart()< o.getStart()) {
 			return -1;

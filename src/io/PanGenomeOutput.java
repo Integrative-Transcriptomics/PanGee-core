@@ -200,7 +200,7 @@ public class PanGenomeOutput {
 		bw.flush();
 		bw.close();
 
-		out.println("\ttSmall PanGenome Map...");
+		out.println("\tSmall PanGenome Map...");
 
 	}
 

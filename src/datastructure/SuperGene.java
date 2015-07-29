@@ -130,6 +130,8 @@ public class SuperGene extends Gene{
 
 	public void createConsensusDescription(String preferredGenome, Map<String,List<Gene>> annotationMap ){
 
+		
+		Collections.sort(this.genes);
 
 		String temp1= "";
 		String temp= "";
@@ -184,7 +186,7 @@ public class SuperGene extends Gene{
 
 	public void createConsensusName(String preferredGenome, Map<String,List<Gene>> annotationMap ){
 
-
+		Collections.sort(this.genes);
 		String temp= "";
 		// first try to consider the preferred genome
 		if(!preferredGenome.equals("")){
@@ -237,6 +239,8 @@ public class SuperGene extends Gene{
 
 	public String toString(PanGenome panG){//int numberOfGenomes, SuperGenome superG){
 
+		Collections.sort(this.genes);
+		
 		int numberOfGenomes = panG.getGenomes().size();
 		
 		String output = "";
@@ -300,6 +304,8 @@ public class SuperGene extends Gene{
 
 	public String toReducedString(PanGenome panG){//int numberOfGenomes, SuperGenome superG){
 
+		Collections.sort(this.genes);
+		
 		int numberOfGenomes = panG.getGenomes().size();
 		
 		String output = "";
