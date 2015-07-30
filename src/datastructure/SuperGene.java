@@ -241,9 +241,11 @@ public class SuperGene extends Gene{
 
 		Collections.sort(this.genes);
 		
+		StringBuilder sb = new StringBuilder();
+		
 		int numberOfGenomes = panG.getGenomes().size();
 		
-		String output = "";
+//		String output = "";
 
 		String ids[] = new String[numberOfGenomes];
 		String start[] = new String[numberOfGenomes];
@@ -271,35 +273,77 @@ public class SuperGene extends Gene{
 		}
 
 		// create a String out of ids[]
-		String idString ="";
+//		String idString ="";
 
-
+		StringBuilder sb_id = new StringBuilder();
+		
 		for(int i =0; i<ids.length; i++){
 			if(ids[i] == null || ids[i].length()==0){
-				idString=idString+"\t"+"\t"+"\t"+"\t"+"\t"+"\t"+"\t";
+				//idString=idString+"\t"+"\t"+"\t"+"\t"+"\t"+"\t"+"\t";
+				sb_id.append("\t\t\t\t\t\t\t");
+			
 			} else {
 				if(refined[i]){
-				idString = idString + "[" + ids[i]+ start[i]+ end[i]+ length[i]+ strand[i]+ symbol[i] + description[i] + "]" + "\t";
+//				idString = idString + "[" + ids[i]+ start[i]+ end[i]+ length[i]+ strand[i]+ symbol[i] + description[i] + "]" + "\t";
+				sb_id.append("[");	
+				sb_id.append(ids[i]);
+				sb_id.append(start[i]);
+				sb_id.append(end[i]);
+				sb_id.append(length[i]);
+				sb_id.append(strand[i]);
+				sb_id.append(symbol[i]);
+				sb_id.append(description[i]);
+				sb_id.append("]\t");
+				
+			
 				} else {
-				idString = idString + ids[i]+ start[i]+ end[i]+ length[i]+ strand[i]+symbol[i] + description[i] + "\t";
+//				idString = idString + ids[i]+ start[i]+ end[i]+ length[i]+ strand[i]+symbol[i] + description[i] + "\t";
+				
+					sb_id.append(ids[i]);
+					sb_id.append(start[i]);
+					sb_id.append(end[i]);
+					sb_id.append(length[i]);
+					sb_id.append(strand[i]);
+					sb_id.append(symbol[i]);
+					sb_id.append(description[i]);
+					sb_id.append("\t");	
+					
 				}
 			}
 		}
 
 		//TODO StringBuilder
 
-		output = 	this.getStart()+"\t"+
-				this.getEnd()+"\t"+
-				this.getStrand()+"\t"+
-				this.getPanId()+"\t"+
-				//					this.getBlockId()+"\t"+
-				this.getConsensusName()+"\t"+
-				this.genes.size()+"\t"+
-				idString+"-"+"\t"+
-				this.getConsensusDescription()+"\n";
+//		output = 	this.getStart()+"\t"+
+//				this.getEnd()+"\t"+
+//				this.getStrand()+"\t"+
+//				this.getPanId()+"\t"+
+//				//					this.getBlockId()+"\t"+
+//				this.getConsensusName()+"\t"+
+//				this.genes.size()+"\t"+
+//				idString+"-"+"\t"+
+//				this.getConsensusDescription()+"\n";
 
+		
+		sb.append(this.getStart());
+		sb.append("\t");
+		sb.append(this.getEnd());
+		sb.append("\t");
+		sb.append(this.getStrand());
+		sb.append("\t");
+		sb.append(this.getPanId());
+		sb.append("\t");
+		sb.append(this.getConsensusName());
+		sb.append("\t");
+		sb.append(this.genes.size());
+		sb.append("\t");
+		sb.append(sb_id.toString());
+		sb.append("-");
+		sb.append("\t");
+		sb.append(this.getConsensusDescription());
+		sb.append("\n");
 
-		return output;
+		return sb.toString();//output;
 	}
 
 	public String toReducedString(PanGenome panG){//int numberOfGenomes, SuperGenome superG){
