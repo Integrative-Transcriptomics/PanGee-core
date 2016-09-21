@@ -9,7 +9,7 @@ public class GUIHandler {
 	
 	public static Mainwin theMainwin;
 	public static PrintStream out = null;
-	public static String programInfo = "PanGee v0.1.1 beta  --  built 2015/06/09  --  http://it.inf.uni-tuebingen.de\n\n";  
+	public static String programInfo = "PanGee v0.1.1 beta  --  built 2016/01/26  --  http://it.inf.uni-tuebingen.de\n\n";  
 
 	
 	public static int i(boolean b)

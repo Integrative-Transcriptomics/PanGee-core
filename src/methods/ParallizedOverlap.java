@@ -1,6 +1,7 @@
 package methods;
 
 import java.io.PrintStream;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -148,7 +149,7 @@ public class ParallizedOverlap {
 
 		ovgs.add(bigOVG);
 
-		
+
 
 		//Calculate all SuperGenes from the OverlappingGroups and add the previous found Orphans (also SuperGenes)
 		out.println("Creating SuperGenes");
@@ -158,14 +159,35 @@ public class ParallizedOverlap {
 		this.panG.handleMappabilityIssuedGenes();
 
 
-		out.println("Sorting SuperGenes");
+		//		out.println("Sorting SuperGenes");
 
 		for(SuperGene sg : this.panG.getSuperGenes()){
 			sg.setAttributes();
 			this.addOrthologsToOutput(sg);
 		}
 
-
+		//		MyRunnableGroupUpdater updater = new MyRunnableGroupUpdater(this.panG.getSuperGenes());
+		//
+		//
+		//		threadPool = new Thread[Math.max(Parameters.threads, this.panG.getSuperGenes().size())];
+		//
+		//		for (int j = 0; j < threadPool.length;j++){
+		//
+		//			threadPool[j] = new Thread(updater);
+		//
+		//			threadPool[j].start();
+		//
+		//
+		//		}
+		//
+		//		for (int j = 0; j < threadPool.length;j++){
+		//
+		//
+		//			threadPool[j].join();
+		//
+		//		}
+		//
+		//		threadPool = null;
 
 		//		updateAllSuperGenes((LinkedList<SuperGene>) this.panG.getSuperGenes());
 
@@ -1277,6 +1299,46 @@ public class ParallizedOverlap {
 
 				}
 
+			}
+
+		}
+	}
+
+	private class MyRunnableGroupUpdater implements Runnable {
+
+
+		List<SuperGene> sgs;
+
+		public MyRunnableGroupUpdater(List<SuperGene> sgs){
+
+			this.sgs = new ArrayList<SuperGene>(sgs.size());
+
+			this.sgs.addAll(sgs);
+
+		}
+
+		public void run(){
+
+			while(sgs.size() > 0){
+
+				SuperGene sg;
+
+				synchronized (sgs) {
+
+					if(sgs.size()> 0){
+
+						sg = sgs.get(0);
+						sgs.remove(0);
+					}else {
+						break;
+					}
+
+				}
+
+				if(sg != null){
+					sg.setAttributes();
+					addOrthologsToOutput(sg);
+				}
 			}
 
 		}

@@ -198,7 +198,9 @@ public class GenBankParser {
 			GenBankEntry gb = location2GenbankEntry.get(l);
 			//System.out.println(gb.toString());
 
-			Gene g = gb.toGene(source, genomeID);
+			int tmp_i = filename.split("/").length-1;
+			
+			Gene g = gb.toGene(source,filename.split("/")[tmp_i], genomeID);
 
 			res.add(g);
 
@@ -371,10 +373,10 @@ public class GenBankParser {
 			return  this.gene_name + "  " +  this.type + " " + this.locusTag + " " + this.locus.getStart() + " " + this.locus.getStop();
 		}
 
-		public Gene toGene(String source, String genomeID){
+		public Gene toGene(String source,String origin, String genomeID){
 
 			
-			Gene g = new Gene(source,source,this.getLocusTag(),this.getGeneName(),this.getType(), this.locus.getStart(),this.locus.getStop(),this.locus.getStrand(),genomeID,this.getDescription());
+			Gene g = new Gene(source,origin,this.getLocusTag(),this.getGeneName(),this.getType(), this.locus.getStart(),this.locus.getStop(),this.locus.getStrand(),genomeID,this.getDescription());
 			
 		
 			return g;

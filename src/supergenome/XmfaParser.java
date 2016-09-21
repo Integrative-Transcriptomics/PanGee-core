@@ -34,7 +34,7 @@ public class XmfaParser
 				//something in the buffer?
 				if(sb!=null)
 				{
-					tmpBlock.addSeq(new XmfaSequence(tmpSource, tmpStart, tmpEnd, tmpStrand, sb.toString()));
+					tmpBlock.addSeq(new XmfaSequence(tmpSource, tmpStart, tmpEnd, tmpStrand, sb.toString().toUpperCase()));
 				}
 				
 				sb = new StringBuffer();
@@ -48,7 +48,7 @@ public class XmfaParser
 			}
 			else if(line.charAt(0)=='=')
 			{
-				tmpBlock.addSeq(new XmfaSequence(tmpSource, tmpStart, tmpEnd, tmpStrand, sb.toString()));
+				tmpBlock.addSeq(new XmfaSequence(tmpSource, tmpStart, tmpEnd, tmpStrand, sb.toString().toUpperCase()));
 				blocks.add(tmpBlock);
 				tmpBlock=new XmfaBlock();
 				sb = null;

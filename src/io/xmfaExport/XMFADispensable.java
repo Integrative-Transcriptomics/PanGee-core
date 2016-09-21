@@ -15,6 +15,7 @@ public class XMFADispensable implements IXMFAExporter{
 
 	private final String dispensableGenomeOutputFileName = "dispensableGenes";
 	private final String dispensableWithoutCoreGenomeOutputFileName = "dispensableGenesWithoutCore";
+	private final String multiFastaOutputFileName = "multifasta";
 
 	public XMFADispensable(PanGenome panG){
 
@@ -78,7 +79,7 @@ public class XMFADispensable implements IXMFAExporter{
 							char base = g.getSequence().charAt(Math.abs(fromSuper[i]) -1);
 							bw.write(complementaryBase(base));
 						}
-						
+
 						bases_in_genome[Integer.valueOf(ssg.getGenomeID()) -1] += 1;
 
 
@@ -167,7 +168,7 @@ public class XMFADispensable implements IXMFAExporter{
 							char base = g.getSequence().charAt(Math.abs(fromSuper[i]) -1);
 							bw.write(complementaryBase(base));
 						}
-						
+
 						bases_in_genome[Integer.valueOf(ssg.getGenomeID()) -1] += 1;
 
 
@@ -242,9 +243,9 @@ public class XMFADispensable implements IXMFAExporter{
 	public void exportDispensableGenesMultiFasta(String outputDir) throws Exception {
 
 		BufferedWriter bw = new BufferedWriter(new FileWriter(outputDir + dispensableGenomeOutputFileName + ".fasta"));
-//		bw.write("#FormatVersion Mauve1\n");
-//		bw.write("#Created with PanGee\n");
-//		bw.write("#Number of Sequences:\t" + this.panG.getGenomes().size());
+		//		bw.write("#FormatVersion Mauve1\n");
+		//		bw.write("#Created with PanGee\n");
+		//		bw.write("#Number of Sequences:\t" + this.panG.getGenomes().size());
 
 		int j = 0;
 
@@ -257,7 +258,7 @@ public class XMFADispensable implements IXMFAExporter{
 			if(gid>1){
 				bw.write("\n");
 			}
-			
+
 			bw.write("> " + tmp_genomeID + "|" +this.panG.getGenomes().get(tmp_genomeID).getAlterID() + "\n");
 
 			//overall superGenes
@@ -304,7 +305,7 @@ public class XMFADispensable implements IXMFAExporter{
 
 					}
 
-				//case that the superGene DO NOT contain a gene with the temporary genomeID				
+					//case that the superGene DO NOT contain a gene with the temporary genomeID				
 				} else {
 
 
@@ -326,17 +327,17 @@ public class XMFADispensable implements IXMFAExporter{
 
 			}
 		}	
-		
+
 		bw.flush();
 		bw.close();
 	}
-	
+
 	public void exportDispensableGenesMultiFastaWithoutCore(String outputDir) throws Exception {
 
 		BufferedWriter bw = new BufferedWriter(new FileWriter(outputDir + dispensableWithoutCoreGenomeOutputFileName + ".fasta"));
-//		bw.write("#FormatVersion Mauve1\n");
-//		bw.write("#Created with PanGee\n");
-//		bw.write("#Number of Sequences:\t" + this.panG.getGenomes().size());
+		//		bw.write("#FormatVersion Mauve1\n");
+		//		bw.write("#Created with PanGee\n");
+		//		bw.write("#Number of Sequences:\t" + this.panG.getGenomes().size());
 
 		int j = 0;
 
@@ -349,7 +350,7 @@ public class XMFADispensable implements IXMFAExporter{
 			if(gid>1){
 				bw.write("\n");
 			}
-			
+
 			bw.write("> " + tmp_genomeID + "|" +this.panG.getGenomes().get(tmp_genomeID).getAlterID() + "\n");
 
 			//overall superGenes
@@ -396,7 +397,7 @@ public class XMFADispensable implements IXMFAExporter{
 
 					}
 
-				//case that the superGene DO NOT contain a gene with the temporary genomeID				
+					//case that the superGene DO NOT contain a gene with the temporary genomeID				
 				} else {
 
 
@@ -418,20 +419,79 @@ public class XMFADispensable implements IXMFAExporter{
 
 			}
 		}	
-		
+
 		bw.flush();
 		bw.close();
 	}
-	
+
+
+	public void exportXMFAasMultiFasta(String outputDir) throws Exception {
+
+
+		BufferedWriter bw = new BufferedWriter(new FileWriter(outputDir + multiFastaOutputFileName + ".fasta"));
+
+
+		int j = 0;
+
+		//for all genomes
+		for(int gid = 1; gid<= this.panG.getGenomes().size(); gid++){
+
+			j = 0;
+			String tmp_genomeID = String.valueOf(gid);
+
+			if(gid>1){
+				bw.write("\n");
+			}
+
+			bw.write("> " + tmp_genomeID + "|" +this.panG.getGenomes().get(tmp_genomeID).getAlterID() + "\n");
+
+			int[] fromSuper = this.panG.getSuperG().getAllFromSuperG().get(tmp_genomeID);
+
+			Genome g = this.panG.getGenomes().get(tmp_genomeID);
+
+
+			for(int i = 0; i < fromSuper.length; i++){
+
+				if(fromSuper[i] != 0){
+
+					if(fromSuper[i] > 0){
+						bw.write(g.getSequence().charAt(Math.abs(fromSuper[i]) -1));
+					} else {
+						char base = g.getSequence().charAt(Math.abs(fromSuper[i]) -1);
+						bw.write(complementaryBase(base));
+					}
+
+
+				} else {
+
+					bw.write('-');
+				}
+
+				j++;
+
+				if(j%80==0){
+					bw.write("\n");
+				}
+
+			}
+
+
+		}	
+
+		bw.flush();
+		bw.close();
+
+	}
+
 
 	private static char complementaryBase(char c){
-		
+
 		if (c == 'A') return 'T'; 
 		if (c == 'T') return 'A';
 		if (c == 'G') return 'C';
 		if (c == 'C') return 'G';
 		else return 'N';
-			
+
 	}
 
 

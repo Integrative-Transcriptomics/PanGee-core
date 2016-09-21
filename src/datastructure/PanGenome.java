@@ -742,7 +742,62 @@ public class PanGenome {
 		}
 		
 	}
+
+	public void sortGroups() {
+		// TODO Auto-generated method stub
+		MyRunnableSortingMachine sorter = new MyRunnableSortingMachine();
+		
+		Thread[] threadPool = new Thread[Math.min(Parameters.threads, this.superGenes.size())];
+		
+		for (int j = 0; j < threadPool.length;j++){
+
+			threadPool[j] = new Thread(sorter);
+
+			threadPool[j].start();
+
+
+		}
+		
+		for (int j = 0; j < threadPool.length;j++){
+
+
+			try {
+				threadPool[j].join();
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+
+		}
+
+		threadPool = null;
+		
+	}
 	
-	
+	private class MyRunnableSortingMachine implements Runnable {
+
+
+		
+		public MyRunnableSortingMachine() {
+
+		}
+
+		@Override
+		public void run() {
+			// TODO Auto-generated method stub
+			synchronized (superGenes) {
+			
+				for(SuperGene sg : superGenes){
+					
+					sg.sort();
+					
+				}
+				
+			}
+		}
+		
+		
+		
+	}
 	
 }

@@ -44,7 +44,7 @@ public class FASTAParser
 			{
 				if(tmpLine.charAt(0)=='>')
 				{
-					fastaEntries.put(toID(tmpID), tmpSeqString.toString());
+					fastaEntries.put(toID(tmpID), tmpSeqString.toString().toUpperCase());
 					
 					tmpSeqString = new StringBuffer();
 					
@@ -57,7 +57,7 @@ public class FASTAParser
 			}
 			tmpLine = br.readLine();
 		}
-		fastaEntries.put(toID(tmpID), tmpSeqString.toString());
+		fastaEntries.put(toID(tmpID), tmpSeqString.toString().toUpperCase());
 		
 		br.close();
 		

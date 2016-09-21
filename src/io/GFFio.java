@@ -272,7 +272,7 @@ public class GFFio
 
 
 				//create gene
-				if(type.equalsIgnoreCase("gene")){
+				if(type.equalsIgnoreCase("gene") || type.equalsIgnoreCase("mRNA")){
 					// set type to RNA to avoid lost of information
 
 					res.add(new Gene(source,source,id,name,type,start,end,strand,genomeID,desc,idAsParent));
@@ -431,11 +431,17 @@ public class GFFio
 	{
 		BufferedWriter bw = new BufferedWriter(new FileWriter(filename));
 
-		bw.write("##gff-version 3\n");
+		StringBuilder sb = new StringBuilder();
+		sb.append("##gff-version 3\n");
+//		bw.write("##gff-version 3\n");
 
-		for(T g: genes)
-			bw.write(g.toGFFString()+"\n");
-
+		for(T g: genes){
+			sb.append(g.toGFFString());
+			sb.append("\n");
+		}
+//			bw.write(g.toGFFString()+"\n");
+		bw.write(sb.toString());
+		bw.flush();
 		bw.close();
 	}
 

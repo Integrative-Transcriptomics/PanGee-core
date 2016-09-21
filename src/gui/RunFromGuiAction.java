@@ -98,6 +98,7 @@ public class RunFromGuiAction extends AbstractAction {
 			e.printStackTrace();
 			JOptionPane.showMessageDialog(null, "An error occured:\n"+e.toString(), "ERROR", JOptionPane.ERROR_MESSAGE);
 		}
+
 	}
 
 }

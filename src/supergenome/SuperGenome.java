@@ -129,6 +129,13 @@ public class SuperGenome
 		this.toSuperGenome.put(id, toSuperG);
 
 	}
+	
+	public void removeGenome(String id){
+
+		this.fromSuperGenome.remove(id);
+		this.toSuperGenome.remove(id);
+
+	}
 
 	public void setAll(Map<String,int[]> fromSuperG, Map<String,int[]> toSuperG){
 
@@ -369,6 +376,7 @@ public class SuperGenome
 	 */
 	public int getPosInSuperGenome(String genomeID, int genomePos)
 	{
+		
 		return toSuperGenome.get(genomeID)[genomePos];
 	}
 

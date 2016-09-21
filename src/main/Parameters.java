@@ -21,17 +21,29 @@ public class Parameters {
 */
 	
 	public static int maxGapLengthInGene =  1000000000;//Config.getInt("MaxGapLengthInGene");
-	public static double overlapThreshold = 0.5;//Config.getDouble("OverlapThreshold");
-	public static double distanceThreshold = 0.5;//Config.getDouble("DistanceThreshold");
-	public static int maximumGeneSize = 20000;//Config.getInt("maximumGeneSize");
+	public static double overlapThreshold = Config.getDouble("overlap_threshold");
+	public static double distanceThreshold = Config.getDouble("distance_threshold");
+	public static int maximumGeneSize = Config.getInt("maximum_gene_size");
 	public static double simpleOverlapThreshold = 0.0;//Config.getDouble("simpleOverlapTreshold");
-	public static boolean clustal_refinement = false;//Config.getBoolean("clustal_refinement");
-	public static boolean ortholog_validation = false;//Config.getBoolean("ortholog_validation");
 	public static String prefix = Config.getString("prefix");
 	public static String preferredGenome = Config.getString("preferred_genome");
 	public static int threads = Config.getInt("threads");
 	
 	
+	
+	
+	public void setdistanceThreshold(double dt){
+		
+		this.distanceThreshold = dt;
+		
+	}
+	
+	
+	public void setOverlapThreshold(double dt){
+		
+		this.overlapThreshold = dt;
+		
+	}
 	/*
 	
 	//normalization

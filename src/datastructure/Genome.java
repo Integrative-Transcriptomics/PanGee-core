@@ -21,7 +21,7 @@ public class Genome {
 		this.genomeID = genomeID;
 		this.seq = FASTAParser.parseDNA(seq).values().iterator().next();
 		
-		if(gffFile.endsWith(".gff")){
+		if(gffFile.endsWith(".gff") || gffFile.endsWith(".gff3")){
 			
 			this.genes = GFFio.parseGFF(gffFile, genomeID);
 		

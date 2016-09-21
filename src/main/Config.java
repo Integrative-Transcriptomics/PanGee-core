@@ -19,7 +19,7 @@ import java.util.Map;
  */
 public class Config
 {	
-	private static Map<String,String> values;
+	private static Map<String,String> values = new HashMap<String, String>();
 	
 	private static Map<Integer, String> sequenceFiles = new HashMap<Integer, String>();
 	private static Map<Integer, String> annotationFiles = new HashMap<Integer, String>();
@@ -27,6 +27,10 @@ public class Config
 	public static boolean entryExists(String name)
 	{
 		return values.containsKey(name);
+	}
+	
+	public static Map<String, String> getValues(){
+		return values;
 	}
 	
 	/**
@@ -220,6 +224,28 @@ public class Config
 	public static void setConfig(Map<String, String> values)
 	{	
 		Config.values = values;
+		
+		sequenceFiles = new HashMap<Integer, String>();
+		annotationFiles = new HashMap<Integer, String>();
+		
+		
+		int i = 1;
+		
+		while(entryExists("genome_" + Integer.valueOf(i))){
+			
+			sequenceFiles.put(Integer.valueOf(i),getString("genome_" + Integer.valueOf(i)));
+
+			i++;
+		}
+		
+		i = 1;
+		
+		while(entryExists("annotation_" + Integer.valueOf(i))){
+			
+		annotationFiles.put(Integer.valueOf(i),getString("annotation_" + Integer.valueOf(i)));
+		i++;
+		}
+		
 	}
 	
 	public static Map<Integer, String> getGenomeSequenceFiles() {
@@ -250,8 +276,8 @@ public class Config
 
 	public static boolean overlappingSuperGenesAvailable() {
 		// TODO Auto-generated method stub
-		
-		return (getOverlappingSnapShot()!=null);
+		return false;
+		//return (getOverlappingSnapShot()!=null);
 		
 		
 	}
@@ -301,6 +327,31 @@ public class Config
 			return false;
 		
 		return value.equalsIgnoreCase("true");
+	}
+	
+	
+	public static String getAlignment1() {
+		String value = values.get("alignment1");
+		if(value==null||value.length()==0)
+			return null;
+		
+		return value;
+	}
+	
+	public static String getAlignment2() {
+		String value = values.get("alignment2");
+		if(value==null||value.length()==0)
+			return null;
+		
+		return value;
+	}
+	
+	public static String getConsensusAlignment() {
+		String value = values.get("consensus_alignment");
+		if(value==null||value.length()==0)
+			return null;
+		
+		return value;
 	}
 	
 //	private static void writeConfigFile()

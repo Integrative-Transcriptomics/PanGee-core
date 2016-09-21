@@ -239,7 +239,7 @@ public class SuperGene extends Gene{
 
 	public String toString(PanGenome panG){//int numberOfGenomes, SuperGenome superG){
 
-		Collections.sort(this.genes);
+//		Collections.sort(this.genes);
 		
 		StringBuilder sb = new StringBuilder();
 		
@@ -348,11 +348,13 @@ public class SuperGene extends Gene{
 
 	public String toReducedString(PanGenome panG){//int numberOfGenomes, SuperGenome superG){
 
-		Collections.sort(this.genes);
+//		Collections.sort(this.genes);
 		
 		int numberOfGenomes = panG.getGenomes().size();
 		
-		String output = "";
+//		String output = "";
+		
+		StringBuilder sb = new StringBuilder();
 
 		String ids[] = new String[numberOfGenomes];
 		boolean refined[] = new boolean[numberOfGenomes];
@@ -368,33 +370,54 @@ public class SuperGene extends Gene{
 		}
 
 		// create a String out of ids[]
-		String idString ="";
-
+//		String idString ="";
+		StringBuilder sb_id = new StringBuilder();
 
 		for(int i =0; i<ids.length; i++){
 			if(ids[i] == null || ids[i].length()==0){
-				idString=idString+"\t";
+				sb_id.append("\t");
+//				idString=idString+"\t";
 			} else {
 				if(refined[i]){
-				idString = idString + "[" + ids[i] + "]";
+					sb_id.append("[");
+					sb_id.append(ids[i]);
+					sb_id.append("]");
+//				idString = idString + "[" + ids[i] + "]";
 				} else {
-				idString = idString + ids[i] ;
+					sb_id.append(ids[i]);
+//				idString = idString + ids[i] ;
 				}
 			}
 		}
 
 		//TODO StringBuilder
 
-		output = 	this.getStart()+"\t"+
-				this.getEnd()+"\t"+
-				this.getStrand()+"\t"+
-				this.getPanId()+"\t"+
-				//					this.getBlockId()+"\t"+
-				this.genes.size()+"\t"+
-				idString+"-"+"\t"+
-				this.getConsensusDescription()+"\n";
+//		output = 	this.getStart()+"\t"+
+//				this.getEnd()+"\t"+
+//				this.getStrand()+"\t"+
+//				this.getPanId()+"\t"+
+//				//					this.getBlockId()+"\t"+
+//				this.genes.size()+"\t"+
+//				idString+"-"+"\t"+
+//				this.getConsensusDescription()+"\n";
 		
-		return output;
+		sb.append(this.getStart());
+		sb.append("\t");
+		sb.append(this.getEnd());
+		sb.append("\t");
+		sb.append(this.getStrand());
+		sb.append("\t");
+		sb.append(this.getPanId());
+		sb.append("\t");
+		sb.append(this.genes.size());
+		sb.append("\t");
+		sb.append(sb_id.toString());
+		sb.append("-");
+		sb.append("\t");
+		sb.append(this.getConsensusDescription());
+		sb.append("\n");
+		
+		return sb.toString();
 	}
 	
 	
@@ -408,7 +431,7 @@ public class SuperGene extends Gene{
 
 		int[] result = new int[ordering.size()];
 
-		Collections.sort(this.genomeIds);
+//		Collections.sort(this.genomeIds);
 
 
 		for(int i = 0; i < result.length; i++){
@@ -644,6 +667,12 @@ public class SuperGene extends Gene{
 		
 		sg2 = null;
 		
+		
+	}
+
+	public void sort() {
+		
+		Collections.sort(this.genes);
 		
 	}
 	

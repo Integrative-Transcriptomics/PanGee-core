@@ -230,11 +230,12 @@ public class SuperGenomifiedGene extends Gene{
 //		this.positions = new HashSet<Integer>((int)(this.length*1.3));
 		this.positions = new HashSet<Integer>();
 		for(int i = this.geneStart; i<= this.geneEnd; i++){
-			if(this.geneStrand == '+'){
+			//TODO check if negative position influences the output
+//			if(this.geneStrand == '+'){
 				this.addPosition(superG.getPosInSuperGenome( genomeId, i));
-			}else{
-				this.addPosition(-superG.getPosInSuperGenome( genomeId, i));
-			}
+//			}else{
+//				this.addPosition(-superG.getPosInSuperGenome( genomeId, i));
+//			}
 		}
 	}
 

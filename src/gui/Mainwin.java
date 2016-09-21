@@ -2,6 +2,7 @@ package gui;
 
 import java.awt.BorderLayout;
 import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.EventQueue;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -52,7 +53,7 @@ import java.awt.Color;
 
 public class Mainwin {
 
-	public static String lastFilePath = "/afs/wsi/ps/share/users/hennig/";
+	public static String lastFilePath = "";
 	public static Thread mainProcess=null;
 
 	//Input
@@ -159,7 +160,8 @@ public class Mainwin {
 		frmPanGeeAutomated.setBounds(100, 100, 862, 687);
 		frmPanGeeAutomated.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frmPanGeeAutomated.getContentPane().setLayout(new BorderLayout(0, 0));
-
+		frmPanGeeAutomated.setMinimumSize(new Dimension(850, 700));
+		
 		JScrollPane scrollPane = new JScrollPane();
 		frmPanGeeAutomated.getContentPane().add(scrollPane, BorderLayout.CENTER);
 
@@ -171,7 +173,7 @@ public class Mainwin {
 		gbl_panel.columnWidths = new int[]{0, 0, 0, 0, 0, 0};
 		gbl_panel.rowHeights = new int[]{0,0, 0, 0, 0, 0, 0, 0, 0,0,0};
 		gbl_panel.columnWeights = new double[]{0.0, 0.0, 0.0, 0.0, 1.0, 0.0, Double.MIN_VALUE};
-		gbl_panel.rowWeights = new double[]{0.0,0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, Double.MIN_VALUE};
+		gbl_panel.rowWeights = new double[]{0.0,0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, Double.MIN_VALUE};
 		panel.setLayout(gbl_panel);
 
 
@@ -383,7 +385,7 @@ public class Mainwin {
 
 
 
-		lblNumberOfCores = new JLabel("Thread count");
+		lblNumberOfCores = new JLabel("CPU cores to be used");
 		//lblNumberOfCores.setToolTipText(ToolTips.numGenomesTip);
 		GridBagConstraints gbc_lblNumberOfCores = new GridBagConstraints();
 		gbc_lblNumberOfCores.gridwidth = 1;
@@ -414,14 +416,25 @@ public class Mainwin {
 		panel_files.add(btnSetMaxCores, gbc_btnSetMaxCores);
 
 
+		JLabel applySettigns = new JLabel("Apply Settings");
+		GridBagConstraints gbc_applySettigns = new GridBagConstraints();
+		gbc_applySettigns.gridwidth = 1;
+		gbc_applySettigns.anchor = GridBagConstraints.EAST;
+		gbc_applySettigns.insets = new Insets(0, 0, 5, 5);
+		gbc_applySettigns.gridx = 0;
+		gbc_applySettigns.gridy = 6;
+		panel_files.add(applySettigns, gbc_applySettigns);
+		
+		
+		
 		JButton btnRefresh = new JButton("Refresh");
 		btnRefresh.setAction(new RefreshAction());
 		//btnSetMaxCores.setToolTipText(ToolTips.numGsRepsBtnTip);
 		GridBagConstraints gbc_btnRefresh = new GridBagConstraints();
 		gbc_btnRefresh.anchor = GridBagConstraints.WEST;
 		//gbc_btnSetNoGenomes.insets = new Insets(0, 0, 5, 0);
-		gbc_btnRefresh.gridx = 3;
-		gbc_btnRefresh.gridy = 5;
+		gbc_btnRefresh.gridx = 1;
+		gbc_btnRefresh.gridy = 6;
 		panel_files.add(btnRefresh, gbc_btnRefresh);
 
 		///
@@ -621,7 +634,6 @@ public class Mainwin {
 		gbc_inputParameterTab.fill = GridBagConstraints.BOTH;
 		gbc_inputParameterTab.gridx = 0;
 		gbc_inputParameterTab.gridy = 4;
-
 		panel.add(inputParameterTab, gbc_inputParameterTab);
 		inputParameterTab.addTab("Input",panel_files);
 		inputParameterTab.addTab("Parameter", panel_1);
@@ -632,44 +644,44 @@ public class Mainwin {
 		
 		// Output
 
-		JPanel panel_2 = new JPanel();
-		panel_2.setBorder(new TitledBorder(null, "Output Settings", TitledBorder.LEADING, TitledBorder.TOP, null, null));
-		GridBagConstraints gbc_panel_2 = new GridBagConstraints();
-		gbc_panel_2.insets = new Insets(0, 0, 5, 0);
-		gbc_panel_2.gridwidth = 7;
-		gbc_panel_2.fill = GridBagConstraints.BOTH;
-		gbc_panel_2.gridx = 0;
-		gbc_panel_2.gridy = 7;
-		panel.add(panel_2, gbc_panel_2);
-		GridBagLayout gbl_panel_2 = new GridBagLayout();
-		gbl_panel_2.columnWidths = new int[]{0, 0, 0, 0, 0, 10, 0, 0, 10, 0, 0, 0};
-		gbl_panel_2.rowHeights = new int[]{0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 0};
-		gbl_panel_2.columnWeights = new double[]{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE};
-		gbl_panel_2.rowWeights = new double[]{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE};
-		panel_2.setLayout(gbl_panel_2);
-		
-		
-		
+//		JPanel panel_2 = new JPanel();
+//		panel_2.setBorder(new TitledBorder(null, "Output Settings", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+//		GridBagConstraints gbc_panel_2 = new GridBagConstraints();
+//		gbc_panel_2.insets = new Insets(0, 0, 5, 0);
+//		gbc_panel_2.gridwidth = 7;
+//		gbc_panel_2.fill = GridBagConstraints.BOTH;
+//		gbc_panel_2.gridx = 0;
+//		gbc_panel_2.gridy = 7;
+//		panel.add(panel_2, gbc_panel_2);
+//		GridBagLayout gbl_panel_2 = new GridBagLayout();
+//		gbl_panel_2.columnWidths = new int[]{0, 0, 0, 0, 0, 10, 0, 0, 10, 0, 0, 0};
+//		gbl_panel_2.rowHeights = new int[]{0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 0};
+//		gbl_panel_2.columnWeights = new double[]{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE};
+//		gbl_panel_2.rowWeights = new double[]{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE};
+//		panel_2.setLayout(gbl_panel_2);
+//		
+//		
+//		
+//
+//		JCheckBox chchbxWriteFrequencyMatrix = new JCheckBox("Save position-specific scoring matrix (PSSM)");
+//		GridBagConstraints gbc_chckbxWriteFrequencyMatrix = new GridBagConstraints();
+//		gbc_chckbxWriteFrequencyMatrix.gridwidth = 2;
+//		gbc_chckbxWriteFrequencyMatrix.anchor = GridBagConstraints.WEST;
+//		gbc_chckbxWriteFrequencyMatrix.insets = new Insets(0, 0, 5, 5);
+//		gbc_chckbxWriteFrequencyMatrix.gridx = 0;
+//		gbc_chckbxWriteFrequencyMatrix.gridy = 0;
+//		panel_2.add(chchbxWriteFrequencyMatrix, gbc_chckbxWriteFrequencyMatrix);
+//	
+//		JCheckBox chchbxWriteMultiFastaDispensable = new JCheckBox("Save dispensable Genome");
+//		chchbxWriteMultiFastaDispensable.setToolTipText(ToolTips.multiFastaDispensableTip);
+//		GridBagConstraints gbc_chckbxWriteMultiFastaDispensable = new GridBagConstraints();
+//		gbc_chckbxWriteMultiFastaDispensable.gridwidth = 1;
+//		gbc_chckbxWriteMultiFastaDispensable.anchor = GridBagConstraints.EAST;
+//		gbc_chckbxWriteMultiFastaDispensable.insets = new Insets(0, 0, 5, 5);
+//		gbc_chckbxWriteMultiFastaDispensable.gridx = 0;
+//		gbc_chckbxWriteMultiFastaDispensable.gridy = 1;
 
-		JCheckBox chchbxWriteFrequencyMatrix = new JCheckBox("Save position-specific scoring matrix (PSSM)");
-		GridBagConstraints gbc_chckbxWriteFrequencyMatrix = new GridBagConstraints();
-		gbc_chckbxWriteFrequencyMatrix.gridwidth = 2;
-		gbc_chckbxWriteFrequencyMatrix.anchor = GridBagConstraints.WEST;
-		gbc_chckbxWriteFrequencyMatrix.insets = new Insets(0, 0, 5, 5);
-		gbc_chckbxWriteFrequencyMatrix.gridx = 0;
-		gbc_chckbxWriteFrequencyMatrix.gridy = 0;
-		panel_2.add(chchbxWriteFrequencyMatrix, gbc_chckbxWriteFrequencyMatrix);
-	
-		JCheckBox chchbxWriteMultiFastaDispensable = new JCheckBox("Save dispensable Genome");
-		chchbxWriteMultiFastaDispensable.setToolTipText(ToolTips.multiFastaDispensableTip);
-		GridBagConstraints gbc_chckbxWriteMultiFastaDispensable = new GridBagConstraints();
-		gbc_chckbxWriteMultiFastaDispensable.gridwidth = 1;
-		gbc_chckbxWriteMultiFastaDispensable.anchor = GridBagConstraints.EAST;
-		gbc_chckbxWriteMultiFastaDispensable.insets = new Insets(0, 0, 5, 5);
-		gbc_chckbxWriteMultiFastaDispensable.gridx = 0;
-		gbc_chckbxWriteMultiFastaDispensable.gridy = 1;
-
-		panel_2.add(chchbxWriteMultiFastaDispensable, gbc_chckbxWriteMultiFastaDispensable);
+//		panel_2.add(chchbxWriteMultiFastaDispensable, gbc_chckbxWriteMultiFastaDispensable);
 
 		JLabel lblPanPrefix = new JLabel("PanID Prefix");
 		//TODO		lblCliffHeight.setToolTipText(ToolTips.stepHeightTip);
@@ -680,19 +692,9 @@ public class Mainwin {
 		gbc_lblPanPrefix.gridy = 0;
 		panel_1.add(lblPanPrefix, gbc_lblPanPrefix);
 
+
 		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		/////
+		// tabs for genomes
 
 		tabbedPane = new JTabbedPane(JTabbedPane.TOP);
 		GridBagConstraints gbc_tabbedPane = new GridBagConstraints();
@@ -704,15 +706,23 @@ public class Mainwin {
 		panel.add(tabbedPane, gbc_tabbedPane);
 
 
+
+	
+
+		
+		//output text area
+		
 		JScrollPane scrollPane_1 = new JScrollPane();
 		GridBagConstraints gbc_scrollPane_1 = new GridBagConstraints();
 		gbc_scrollPane_1.gridwidth = 7;
+		gbc_scrollPane_1.weighty = 1;
 		gbc_scrollPane_1.insets = new Insets(0, 0, 5, 0);
 		gbc_scrollPane_1.fill = GridBagConstraints.BOTH;
 		gbc_scrollPane_1.gridx = 0;
 		gbc_scrollPane_1.gridy = 9;
-		panel.add(scrollPane_1, gbc_scrollPane_1);
 
+		panel.add(scrollPane_1, gbc_scrollPane_1);
+		
 		textAreaConsole = new JTextArea();
 		textAreaConsole.setRows(5);
 		((DefaultCaret)textAreaConsole.getCaret()).setUpdatePolicy(DefaultCaret.ALWAYS_UPDATE);
@@ -1071,11 +1081,11 @@ public class Mainwin {
 			somethingWrong=true;
 		}
 
-		if(this.panIdPrefix.getText().equals("")){
-
-			JOptionPane.showMessageDialog(null, "Please set PanID Prefix", "PanID Prefix is empty!", JOptionPane.WARNING_MESSAGE);
-			somethingWrong=true;
-		}
+//		if(this.panIdPrefix.getText().equals("")){
+			
+//			JOptionPane.showMessageDialog(null, "Please set PanID Prefix", "PanID Prefix is empty!", JOptionPane.WARNING_MESSAGE);
+//			somethingWrong=true;
+//		}
 
 		if(this.txtDataPath.getText().equals("")){
 

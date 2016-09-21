@@ -382,6 +382,12 @@ public class BlastBasedRefinement {
 	private boolean isBestBidirectionalHit(SuperGenomifiedGene ssg, BlastHit hit){
 
 		
+		if(this.adjacenceBlastHitMap.get(hit.getHit()) == null){
+			System.out.println(hit.getHit().toString());
+			return false;
+		}
+		
+		
 		if(this.adjacenceBlastHitMap.get(hit.getHit()).size() == 0){
 			return false;
 		}

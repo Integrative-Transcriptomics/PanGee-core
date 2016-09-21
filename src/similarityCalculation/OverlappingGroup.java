@@ -279,15 +279,27 @@ public class OverlappingGroup {
 				&& (overlap >= g2.getLength() * this.overlapThreshold)) {
 
 			Iterator<Integer> it1 = g1.getPositions().iterator();
-			String genome1 = this.superGenomeMap.get(g1Id);
-			String genome2 = this.superGenomeMap.get(g2Id);
+			
+			//supergenomified sequences of the genomes
+//			String genome1 = this.superGenomeMap.get(g1Id);
+//			String genome2 = this.superGenomeMap.get(g2Id);
+
 
 			while (it1.hasNext()) {
 				int pos = it1.next();
 				if (g2.getPositions().contains(pos)) {
 					// compare the bases
-					if (genome1.charAt(Math.abs(pos) - 1) != genome2
-							.charAt(Math.abs(pos) - 1)) {
+					
+
+					
+//					char cg1 = genome1.charAt(Math.abs(pos) - 1);
+//					char cg2 = genome2.charAt(Math.abs(pos) - 1);
+					
+					
+					char cg1 = this.superGenomeMap.get(g1Id).charAt(Math.abs(pos) - 1);
+					char cg2 = this.superGenomeMap.get(g2Id).charAt(Math.abs(pos) - 1);
+					
+					if(cg1 != cg2){
 						mismatches++;
 					}
 
@@ -353,6 +365,7 @@ public class OverlappingGroup {
 		// iterate over all gene pairs
 		for (int i = 0; i < result.length; i++) {
 			for (int j = i; j < result.length; j++) {
+				
 				result[i][j] = this.computedPairwiseDistance(
 						this.startList.get(i), this.startList.get(j));
 				result[j][i] = result[i][j];

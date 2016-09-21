@@ -283,9 +283,9 @@ public class FindOverlappingOrthologs {
 					// set/update the attributes
 					o.setAttributes();
 					// add the orthologs to objects for the output
-					if(!(Parameters.clustal_refinement || Parameters.ortholog_validation)){
-						this.addOrthologsToOutput(o);
-					}
+//					if(!(Parameters.clustal_refinement || Parameters.ortholog_validation)){
+//						this.addOrthologsToOutput(o);
+//					}
 					// if the there is more than one gene in the orthologous
 					// group
 					if (o.getGenes().size() > 1) {
@@ -314,9 +314,9 @@ public class FindOverlappingOrthologs {
 			o.setAttributes();
 
 
-			if(!(Parameters.clustal_refinement || Parameters.ortholog_validation)){
-				this.addOrthologsToOutput(o);
-			}
+//			if(!(Parameters.clustal_refinement || Parameters.ortholog_validation)){
+//				this.addOrthologsToOutput(o);
+//			}
 
 
 			if (o.getGenes().size() > 1) {
@@ -336,25 +336,25 @@ public class FindOverlappingOrthologs {
 
 //TODO		List<SuperGene> result = this.getAllOrthologs(true);
 
-		if(Parameters.ortholog_validation){
-
-		//TODO	result = this.validateOrthologs(result);
-
-
-		}
-
-		if(Parameters.clustal_refinement){
-
-
-
-
-			out.println("Starting refinement...");
-
-		//TODO	result = this.refinementBetweenCoregenes(result);
-
-			out.println("Refinement done!");
-
-		}
+//		if(Parameters.ortholog_validation){
+//
+//		//TODO	result = this.validateOrthologs(result);
+//
+//
+//		}
+//
+//		if(Parameters.clustal_refinement){
+//
+//
+//
+//
+//			out.println("Starting refinement...");
+//
+//		//TODO	result = this.refinementBetweenCoregenes(result);
+//
+//			out.println("Refinement done!");
+//
+//		}
 
 		//TODO 
 		/*

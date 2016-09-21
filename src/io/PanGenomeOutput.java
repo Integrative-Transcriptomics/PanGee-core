@@ -52,18 +52,29 @@ public class PanGenomeOutput {
 	public void writeAll() throws Exception{
 
 		this.createDirectoryPanGenome();
+		this.panGenome.sortGroups();
 
-		out.println("Start writting output...");
 
-		this.writePanGenomeMap();
-		this.writeReducedPanGenomeMap();
+
+		this.writeBothPanGenomeMap();
+//		this.writePanGenomeMap();
+
+
+//		this.writeReducedPanGenomeMap();
+
+
 		this.writePanGenomeStatistic();
+
 		this.writeAbsencePresenceMatrix();
+
+
 		this.writeSmallPatternHeatmap();
-//		this.writePatternHeatmap();
+		//		this.writePatternHeatmap();
+
 		this.writeGeneWithPanId();
 		//this.writeConsensusGenome();
-		
+
+
 		//move this maybe to another section
 		//XMFACore xmfac = new XMFACore(this.panGenome);
 		//xmfac.exportGenomeXMFA(Config.getOutputDirectory());
@@ -71,10 +82,124 @@ public class PanGenomeOutput {
 
 		this.createDirectoryUpdatedGFFs();
 		this.writeUpdatedAnnotations();
+
+		this.writeConsensusGenome();
 		
 		out.println("done");
 
 	}
+
+
+	public void writeBothPanGenomeMap() throws IOException{
+		BufferedWriter bw = new BufferedWriter(new FileWriter(outputDirectory + subdirPanGenome + filenameMap));
+
+		String idString = "";
+		
+		BufferedWriter bw1 = new BufferedWriter(new FileWriter(outputDirectory + subdirPanGenome + filenameReducedMap));
+
+		StringBuilder sb_id = new StringBuilder();
+
+
+		
+
+
+		for(int i =1; i<=this.panGenome.getGenomes().size(); i++){
+
+			String genomeId = Config.getString("outputPrefix_"+this.panGenome.getGenomes().get(String.valueOf(i)).getGenomeID()).replace(".fna", "");
+
+			idString	=	idString +	"id:"+ genomeId+"\t"+
+					"start:"+genomeId+"\t"+
+					"end:"+genomeId+"\t"+
+					"length:"+genomeId+"\t"+
+					"strand:"+genomeId+"\t"+
+					"gene symbol:"+genomeId+"\t" +
+					"gene description:"+genomeId+"\t";
+			
+			sb_id.append("id:");
+			sb_id.append(genomeId);
+			sb_id.append("\t");
+
+		}
+
+		//header
+		//	bw.write("start"+"\t"+"stop"+"\t"+"strand"+"\t"+"PanId"+"\t"+"name"+"\t"+"group size"+"\t"+idString+"operon"+"\t"+"consensus description"+ "\t" + "consensus info" + "\n");
+
+
+		StringBuilder sb = new StringBuilder();
+
+		String tab = "\t";
+
+		sb.append("start");
+		sb.append(tab);
+		sb.append("stop");
+		sb.append(tab);
+		sb.append("strand");
+		sb.append(tab);
+		sb.append("PanId");
+		sb.append(tab);
+		sb.append("name");
+		sb.append(tab);
+		sb.append("group size");
+		sb.append(tab);
+		sb.append(idString);
+		//sb.append(tab);  KEINEN TAB HIER VERWENDEN!
+		sb.append("operon");
+		sb.append(tab);
+		sb.append("consensus description");
+		sb.append(tab);
+		sb.append("consensus info");
+		sb.append("\n");
+
+		//		bw.write(sb.toString());
+
+		
+		StringBuilder sb1 = new StringBuilder();
+
+
+		sb1.append("start");
+		sb1.append(tab);
+		sb1.append("stop");
+		sb1.append(tab);
+		sb1.append("strand");
+		sb1.append(tab);
+		sb1.append("PanId");
+		sb1.append(tab);
+		sb1.append("group size");
+		sb1.append(tab);
+		sb1.append(sb_id.toString());
+		//sb.append(tab);  KEINEN TAB HIER VERWENDEN!
+		sb1.append("operon");
+		sb1.append(tab);
+		sb1.append("consensus description");
+		sb1.append(tab);
+		sb1.append("consensus info");
+		sb1.append("\n");
+		
+		
+		
+		for(SuperGene sg : this.panGenome.getSuperGenes()){
+
+			//	bw.write(sg.toString(this.panGenome));//this.panGenome.getGenomes().size(),this.panGenome.getSuperG(), this.panG));
+			sb.append(sg.toString(this.panGenome));
+			sb1.append(sg.toReducedString(this.panGenome));
+		}
+
+		//		bw.write(this.panGenome.writeSuperGenes());
+
+		bw.write(sb.toString());
+		bw1.write(sb1.toString());
+
+		
+		bw.flush();
+		bw.close();
+
+		bw1.flush();
+		bw1.close();
+		
+		out.println("\tPanGenome Map...");
+		out.println("\tSmall PanGenome Map...");
+	}
+	
 
 	public void writePanGenomeMap() throws IOException{
 
@@ -127,15 +252,18 @@ public class PanGenomeOutput {
 		sb.append("consensus info");
 		sb.append("\n");
 
-		bw.write(sb.toString());
+		//		bw.write(sb.toString());
 
 		for(SuperGene sg : this.panGenome.getSuperGenes()){
-			
-			bw.write(sg.toString(this.panGenome));//this.panGenome.getGenomes().size(),this.panGenome.getSuperG(), this.panG));
+
+			//	bw.write(sg.toString(this.panGenome));//this.panGenome.getGenomes().size(),this.panGenome.getSuperG(), this.panG));
+			sb.append(sg.toString(this.panGenome));
 			
 		}
-		
-//		bw.write(this.panGenome.writeSuperGenes());
+
+		//		bw.write(this.panGenome.writeSuperGenes());
+
+		bw.write(sb.toString());
 
 		bw.flush();
 		bw.close();
@@ -149,15 +277,19 @@ public class PanGenomeOutput {
 
 		BufferedWriter bw = new BufferedWriter(new FileWriter(outputDirectory + subdirPanGenome + filenameReducedMap));
 
-		String idString = "";
+		StringBuilder sb_id = new StringBuilder();
+
+		//		String idString = "";
 
 
 		for(int i =1; i<=this.panGenome.getGenomes().size(); i++){
 
 			String genomeId = Config.getString("outputPrefix_"+this.panGenome.getGenomes().get(String.valueOf(i)).getGenomeID()).replace(".fna", "");
 
-			idString	=	idString +	"id:"+ genomeId+"\t";
-
+			//			idString	=	idString +	"id:"+ genomeId+"\t";
+			sb_id.append("id:");
+			sb_id.append(genomeId);
+			sb_id.append("\t");
 		}
 
 		//header
@@ -178,7 +310,7 @@ public class PanGenomeOutput {
 		sb.append(tab);
 		sb.append("group size");
 		sb.append(tab);
-		sb.append(idString);
+		sb.append(sb_id.toString());
 		//sb.append(tab);  KEINEN TAB HIER VERWENDEN!
 		sb.append("operon");
 		sb.append(tab);
@@ -187,16 +319,16 @@ public class PanGenomeOutput {
 		sb.append("consensus info");
 		sb.append("\n");
 
-		bw.write(sb.toString());
+		//		bw.write(sb.toString());
 
 		for(SuperGene sg : this.panGenome.getSuperGenes()){
-			
-			bw.write(sg.toReducedString(this.panGenome));//this.panGenome.getGenomes().size(),this.panGenome.getSuperG(), this.panG));
-			
-		}
-		
-//		bw.write(this.panGenome.writeSuperGenes());
 
+			//			bw.write(sg.toReducedString(this.panGenome));//this.panGenome.getGenomes().size(),this.panGenome.getSuperG(), this.panG));
+			sb.append(sg.toReducedString(this.panGenome));
+		}
+
+		//		bw.write(this.panGenome.writeSuperGenes());
+		bw.write(sb.toString());
 		bw.flush();
 		bw.close();
 
@@ -317,15 +449,21 @@ public class PanGenomeOutput {
 
 		BufferedWriter bw = new BufferedWriter(new FileWriter(outputDirectory + subdirPanGenome + filenameAbsence_presence_matrix));
 
-		bw.write("PanId\t");
+		//		bw.write("PanId\t");
+
+		StringBuilder sb = new StringBuilder();
+
+		sb.append("PanId\t");
 
 		for(int i = 1; i <= this.panGenome.getGenomes().size(); i++){
 			Genome g = this.panGenome.getGenomes().get(String.valueOf(i));
 
 			if(i != this.panGenome.getGenomes().size()){
-				bw.write(g.getFileID() + "\t");
+				//				bw.write(g.getFileID() + "\t");
+				sb.append(g.getFileID() + "\t");
 			} else {
-				bw.write(g.getFileID() + "\n");
+				//				bw.write(g.getFileID() + "\n");
+				sb.append(g.getFileID() + "\n");
 			}
 		}
 
@@ -337,7 +475,8 @@ public class PanGenomeOutput {
 
 		for(SuperGene sg : this.panGenome.getSuperGenes()){
 
-			bw.write(sg.getPanId() + "\t");
+			//			bw.write(sg.getPanId() + "\t");
+			sb.append(sg.getPanId() + "\t");
 
 			for(int i = 0 ; i< ordering.size(); i++){
 
@@ -345,20 +484,22 @@ public class PanGenomeOutput {
 
 				if(sg.getGenomeIDs().contains(s) && i == ordering.size()-1){
 
-					bw.write("1\n");
+					//					bw.write("1\n");
+					sb.append("1\n");
 
 				} else if (sg.getGenomeIDs().contains(s) && i != ordering.size() -1){
 
-					bw.write("1\t");
+					//					bw.write("1\t");
+					sb.append("1\t");
 
 				}else if (!sg.getGenomeIDs().contains(s) && i == ordering.size() -1){
 
-					bw.write("0\n");
-
+					//					bw.write("0\n");
+					sb.append("0\n");
 				} else {//(!sg.getGenomeIDs().contains(s) && i != ordering.size() -1){
 
-					bw.write("0\t");
-
+					//					bw.write("0\t");
+					sb.append("0\t");
 				}
 
 
@@ -368,6 +509,7 @@ public class PanGenomeOutput {
 
 		}
 
+		bw.write(sb.toString());
 		bw.flush();
 		bw.close();
 
@@ -378,22 +520,30 @@ public class PanGenomeOutput {
 
 		BufferedWriter bw = new BufferedWriter(new FileWriter(outputDirectory + subdirPanGenome + filenameGeneToPanId));
 
-		bw.write("Gene\t" + "PanId\n");
+		StringBuilder sb = new StringBuilder();
+		sb.append("Gene\t" + "PanId\n");
+		//		bw.write("Gene\t" + "PanId\n");
 
-		for(int i = 1; i <= this.panGenome.getGenomes().size(); i++){
+		//		for(int i = 1; i <= this.panGenome.getGenomes().size(); i++){
 
-			for(SuperGene sg : this.panGenome.getSuperGenes()){
+		for(SuperGene sg : this.panGenome.getSuperGenes()){
 
-				Gene gene = sg.getGene(String.valueOf(i));
+			for(Gene gene : sg.getGenes()){
 
-				if(gene != null){
-					bw.write(gene.getId() + "\t" + sg.getPanId() + "\n");
-				}
+				//				Gene gene = sg.getGene(String.valueOf(i));
+
+
+				sb.append(gene.getId());
+				sb.append("\t");
+				sb.append(sg.getPanId());
+				sb.append("\n");
+				//					bw.write(gene.getId() + "\t" + sg.getPanId() + "\n");
+
 			}
 
 
 		}
-
+		bw.write(sb.toString());
 		bw.flush();
 		bw.close();
 
@@ -403,23 +553,29 @@ public class PanGenomeOutput {
 
 	public void writeSmallPatternHeatmap() throws IOException{
 		BufferedWriter bw2 = new BufferedWriter(new FileWriter(outputDirectory + subdirPanGenome + filenameSmallPatternHeatMap));
-	
-		bw2.write("GroupSize\tOccurences\n");
-	
+
+		StringBuilder sb = new StringBuilder();
+		sb.append("GroupSize\tOccurences\n");
+		//		bw2.write("GroupSize\tOccurences\n");
+
 		int[] counts = new int[this.panGenome.getGenomes().size()];
-		
+
 		for(SuperGene sg : this.panGenome.getSuperGenes()){
-			
+
 			counts[sg.size() -1 ] += 1; 
-			
+
 		}
 
 		for(int i = 0; i < counts.length; i++){
-			
-			bw2.write((i+1) + "\t" +counts[i] +"\n");
-			
+			sb.append(i+1);
+			sb.append("\t");
+			sb.append(counts[i]);
+			sb.append("\n");
+			//			bw2.write((i+1) + "\t" +counts[i] +"\n");
+
 		}
-		
+
+		bw2.write(sb.toString());
 		bw2.flush();
 		bw2.close();
 
@@ -431,22 +587,30 @@ public class PanGenomeOutput {
 		BufferedWriter bw = new BufferedWriter(new FileWriter(outputDirectory + subdirPanGenome + filenamePatternHeatMap));
 		BufferedWriter bw2 = new BufferedWriter(new FileWriter(outputDirectory + subdirPanGenome + filenameSmallPatternHeatMap));
 
+		StringBuilder sb = new StringBuilder();
+		StringBuilder sb2 = new StringBuilder();
 
 		int[] occurrences = new int[(int) Math.pow(2, this.panGenome.getGenomes().size()) + 1];
 
 		LinkedList<String> ordering = new LinkedList<String>();
 
-		bw.write("GroupSize\t");
-		bw2.write("GroupSize\t");
+		sb.append("GroupSize\t");
+		sb2.append("GroupSize\t");
+		//		bw.write("GroupSize\t");
+		//		bw2.write("GroupSize\t");
 
 
 		for(int i = 1; i <= this.panGenome.getGenomes().size(); i++){
 			Genome g = this.panGenome.getGenomes().get(String.valueOf(i));
-			bw.write(g.getFileID() + "\t");
+			sb.append(g.getFileID());
+			sb.append("\t");
+			//			bw.write(g.getFileID() + "\t");
 		}
 
-		bw.write("Occurences"+"\n");
-		bw2.write("Occurences"+"\n");
+		sb.append("Occurences\n");
+		sb2.append("Occurences\n");
+		//		bw.write("Occurences"+"\n");
+		//		bw2.write("Occurences"+"\n");
 
 		for(int i = 1; i <= this.panGenome.getGenomes().size(); i++){
 			ordering.addLast(String.valueOf(i));
@@ -508,24 +672,32 @@ public class PanGenomeOutput {
 
 				if(numberOfCounts(binary) == i){
 
-					bw.write(i + "\t");
+					sb.append(i);
+					sb.append("\t");
+					//					bw.write(i + "\t");
 
 					for(int m = 0; m <  binary.length - 1 ; m++){
-
-						bw.write(binary[m] + "\t");
+						sb.append(binary[m]);
+						sb.append("\t");
+						//						bw.write(binary[m] + "\t");
 
 					}
-
-					bw.write(occurrences[j] + "\n");
+					sb.append(occurrences[j]);
+					sb.append("\n");
+					//					bw.write(occurrences[j] + "\n");
 					smallPattern += occurrences[j];
 				}
 			}
 
-			bw2.write(i + "\t" + smallPattern + "\n");
+			sb2.append(i);
+			sb2.append("\t");
+			sb2.append(smallPattern);
+			sb2.append("\n");
+			//			bw2.write(i + "\t" + smallPattern + "\n");
 
 		}
-
-
+		bw.write(sb.toString());
+		bw2.write(sb2.toString());
 		bw.flush();
 		bw.close();
 		bw2.flush();
@@ -618,11 +790,7 @@ public class PanGenomeOutput {
 
 	public void writeConsensusGenome() throws Exception{
 
-
-
-
-
-		Map<String, int[]> allFromSuper = panGenome.getSuperG().getAllFromSuperG();
+	Map<String, int[]> allFromSuper = panGenome.getSuperG().getAllFromSuperG();
 
 		int lengthSuperG = allFromSuper.values().iterator().next().length;
 		char[] consensusSequence = new char[lengthSuperG];
@@ -641,7 +809,7 @@ public class PanGenomeOutput {
 
 					char c = this.panGenome.getGenomes().get(genomeID).getSequence().charAt(Math.abs(pos)-1);
 					if(pos > 0) {
-						
+
 						if (c == 'A'){
 							freq[0] = freq[0] + 1;
 						} else if (c == 'T'){
@@ -655,7 +823,7 @@ public class PanGenomeOutput {
 						}
 
 					} else {
-						
+
 						if (c == 'A'){
 							freq[1] = freq[1] + 1;
 						} else if (c == 'T'){
@@ -713,7 +881,7 @@ public class PanGenomeOutput {
 			bw.write( consensusSequence[i]);
 			charsInLine++;
 
-			if(charsInLine==60)
+			if(charsInLine==70)
 			{
 				bw.newLine();
 				charsInLine=0;

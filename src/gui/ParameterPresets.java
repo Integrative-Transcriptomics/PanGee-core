@@ -14,15 +14,15 @@ public class ParameterPresets
 	
 	public static Preset custom = instance.new Preset("custom",0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
 	
-	public static Preset verySpecific	= instance.new Preset( "very specific",	1.0, 0.5, 2.0, 0.5, 3.0, 1.0);
-	public static Preset specific		= instance.new Preset( "more specific",	0.5, 0.2, 2.0, 0.5, 2.0, 1.2);
-	
+//	public static Preset verySpecific	= instance.new Preset( "very specific",	1.0, 0.5, 2.0, 0.5, 3.0, 1.0);
+//	public static Preset specific		= instance.new Preset( "more specific",	0.5, 0.2, 2.0, 0.5, 2.0, 1.2);
+//	
 	public static Preset standard		= instance.new Preset( "default",		0.3, 0.2, 2.0, 0.5, 2.0, 1.5);
+//	
+//	public static Preset sensitive		= instance.new Preset( "more sensitive",0.2, 0.15, 1.5, 0.5, 1.5, 2.0);
+//	public static Preset verySensitive	= instance.new Preset( "very sensitive",0.1, 0.09, 1.0, 0.0, 1.0, 3.0);
 	
-	public static Preset sensitive		= instance.new Preset( "more sensitive",0.2, 0.15, 1.5, 0.5, 1.5, 2.0);
-	public static Preset verySensitive	= instance.new Preset( "very sensitive",0.1, 0.09, 1.0, 0.0, 1.0, 3.0);
-	
-	public static Preset[] presets = {custom,verySpecific,specific,standard,sensitive,verySensitive};
+	public static Preset[] presets = {custom,standard}; //,verySpecific,specific,standard,sensitive,verySensitive};
 	
 	private static boolean workInProgress = false;	
 
