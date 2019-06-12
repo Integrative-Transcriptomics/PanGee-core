@@ -210,6 +210,8 @@ public class GFFio
 
 				if(attributes.containsKey("locus_tag"))
 					id=attributes.get("locus_tag");
+				else if(attributes.containsKey("geneID"))
+					id=attributes.get("geneID");
 				else if(attributes.containsKey("ID"))
 					id=attributes.get("ID");
 				else
@@ -272,7 +274,7 @@ public class GFFio
 
 
 				//create gene
-				if(type.equalsIgnoreCase("gene") || type.equalsIgnoreCase("mRNA")){
+				if(type.equalsIgnoreCase("gene") || type.equalsIgnoreCase("mRNA") || type.equalsIgnoreCase("tRNA") || type.equalsIgnoreCase("transcript")){
 					// set type to RNA to avoid lost of information
 
 					res.add(new Gene(source,source,id,name,type,start,end,strand,genomeID,desc,idAsParent));
